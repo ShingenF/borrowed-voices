@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrowed voices</title>
+<style>
+:root{
+  --paper:#E7ECEF; --ink:#132238; --mute:#5E6E82; --rule:#C3CCD5;
+  --voice:#F4C430; --stop:#D23B2E; --night:#0E1A2B; --night-mute:#8FA0B5;
+  --serif:"Iowan Old Style","Charter","Palatino",Georgia,serif;
+  --sans:"Avenir Next","Avenir","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05090f;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--voice);outline-offset:4px}
+
+#stage{cursor:pointer;position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:80px 120px 160px;display:none;flex-direction:column;justify-content:center;background:var(--paper)}
+.slide.on{display:flex}
+.slide.night{background:var(--night);color:#F2F5F8}
+.slide.night .mute{color:var(--night-mute)}
+.mute{color:var(--mute)}
+
+h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h2{font-size:75px;line-height:1.02;max-width:1250px}
+.lede{font-size:34px;line-height:1.38;max-width:980px;margin-top:34px;font-weight:500}
+.step{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.step.in{opacity:1;transform:none;pointer-events:auto}
+mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;padding:0 .06em}
+.night mark{background:none;color:var(--voice)}
+
+/* wave + chrome */
+#wave{position:absolute;left:-60px;bottom:-40px;width:1720px;height:250px;pointer-events:none;filter:blur(26px);opacity:.6}
+#stage.dark #wave{opacity:.55;mix-blend-mode:screen}
+#cite{position:absolute;left:120px;bottom:44px;max-width:770px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:19px;font-weight:600;line-height:1.2;color:var(--mute);z-index:5}
+#cite:empty{display:none}
+#cite::before{content:"§";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:21px;font-weight:400}
+#cite span{padding:6px 14px;border-radius:999px;border:1.5px solid var(--rule);background:rgba(255,255,255,.55)}
+#stage.dark #cite{color:#C9D3E2}
+#stage.dark #cite::before{background:var(--voice);color:var(--night)}
+#stage.dark #cite span{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+#chrome{position:absolute;right:44px;bottom:30px;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;color:var(--mute);z-index:5}
+#chrome button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;font-size:18px;line-height:1}
+#chrome button:hover{opacity:1}
+#stage.dark #chrome{color:var(--night-mute)}
+#fs{position:absolute;right:40px;top:34px;z-index:6;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mute);border:1.5px solid currentColor;opacity:.6;transition:opacity .2s}
+#fs:hover{opacity:1}
+#stage.dark #fs{color:var(--night-mute)}
+#stage.full #fs{opacity:0}
+#stage.full #fs:hover{opacity:1}
+#mic{position:absolute;right:104px;top:34px;z-index:6;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mute);border:1.5px solid currentColor;opacity:.6;transition:opacity .2s}
+#mic:hover{opacity:1}
+#stage.dark #mic{color:var(--night-mute)}
+#mic[aria-pressed="true"]{background:var(--voice);border-color:var(--voice);color:var(--ink);opacity:1}
+#stage.full #mic{opacity:0}
+#stage.full #mic:hover{opacity:1}
+
+/* 1 the call */
+.call-text{width:760px}
+.call .year{font-family:var(--serif);font-size:150px;line-height:.9;color:var(--voice)}
+.call .ask{font-family:var(--serif);font-size:58px;line-height:1.1;margin-top:24px}
+.call .no{font-family:var(--serif);font-size:84px;line-height:1;color:#FF6A57;margin-top:36px}
+.call .then{font-size:33px;line-height:1.4;margin-top:32px;font-weight:500}
+.snap{position:absolute;background:#F4F1E8;padding:14px 14px 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.snap img{display:block;width:100%;height:auto}
+.snap figcaption{color:#132238;font-size:21px;font-weight:600;line-height:1;padding:13px 2px 15px}
+.snap.portrait{right:230px;top:110px;width:460px;transform:rotate(-2deg)}
+.snap.record{right:96px;top:440px;width:240px}
+.snap.record.step{transform:rotate(5deg) translateY(10px)}
+.snap.record.step.in{transform:rotate(5deg)}
+
+/* 2 quote */
+.quote{justify-content:center}
+.quote blockquote{font-family:var(--serif);font-size:105px;line-height:1.0;max-width:1300px}
+.quote cite{display:block;font-style:normal;font-size:26px;margin-top:30px;font-weight:500}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:70px;padding-top:36px;border-top:1.5px solid rgba(255,255,255,.22)}
+.cost b{display:block;font-family:var(--serif);font-weight:400;font-size:48px;color:var(--voice);margin-bottom:8px}
+.cost p{font-size:31px;line-height:1.35;font-weight:500}
+
+/* 3 title */
+.title{justify-content:flex-end;padding-bottom:230px}
+.title h1{font-size:205px;line-height:.84;letter-spacing:-.03em}
+.title p{font-size:38px;line-height:1.3;margin-top:40px;max-width:900px;font-weight:500}
+.title .by{position:absolute;top:92px;left:124px;font-size:24px;font-weight:600}
+.title .by span{color:var(--mute);font-weight:500}
+
+/* 4 demo */
+.demo .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.demo h2{font-size:66px}
+.clip .frame{display:grid;place-items:center;width:100%;height:330px;border-radius:22px;background:var(--ink) center/cover no-repeat;overflow:hidden;position:relative}
+.clip .frame::before{content:"";position:absolute;inset:0;background:rgba(14,26,43,.38)}
+.clip .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.clip .dot{position:relative;width:110px;height:110px;border-radius:50%;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.clip .frame.playing::before,.clip .frame.playing .dot{display:none}
+.clip .stop{position:absolute;right:14px;top:14px;z-index:4;font-size:20px;font-weight:700;background:var(--paper);color:var(--ink);padding:8px 16px;border-radius:999px}
+.clip.ai .dot{background:var(--voice)}
+.clip .dot i{display:block;border-left:30px solid var(--ink);border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.clip{position:relative}
+.clip .frame{height:300px}
+.clip .cover{position:absolute;right:-18px;top:196px;width:150px;height:150px;border:6px solid #F4F1E8;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:rotate(5deg);z-index:3}
+.who{display:flex;align-items:center;gap:22px;margin-top:20px}
+.who img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.who b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.05}
+.who span{display:block;font-size:25px;font-weight:500;color:var(--mute);margin-top:4px}
+.keeps{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:26px;font-size:32px;line-height:1.4;font-weight:500}
+.keeps b{font-weight:700}
+
+/* 5 toggle */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.finding{font-family:var(--serif);font-size:57px;line-height:1.08}
+.finding + p{font-size:31px;line-height:1.4;margin-top:30px;font-weight:500}
+.panel{background:#fff;border-radius:28px;padding:44px 48px;box-shadow:0 30px 60px -30px rgba(19,34,56,.45)}
+.panel small{font-size:22px;color:var(--mute);font-weight:600}
+.panel .line{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:26px}
+.panel .line b{font-size:38px;font-weight:600;white-space:nowrap}
+.sw{flex:none;width:132px;height:72px;border-radius:40px;background:var(--rule);position:relative;transition:background .3s}
+.sw::after{content:"";position:absolute;top:8px;left:8px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-pressed="true"]{background:var(--voice)}
+.sw[aria-pressed="true"]::after{transform:translateX(60px)}
+.aside{font-family:var(--serif);font-size:41px;line-height:1.1;margin-top:40px}
+
+/* 6 layers */
+.layers{margin-top:54px;display:grid;gap:18px}
+.layer{display:grid;grid-template-columns:330px 1fr 420px;align-items:center;gap:30px;padding:30px 40px;border-radius:20px;background:#fff;font-size:30px;font-weight:500;transition:background .5s}
+.layer b{font-family:var(--serif);font-weight:400;font-size:49px;line-height:1}
+.layer em{font-style:normal;font-weight:700;text-align:right}
+.layer.voice em .was{color:var(--stop)}
+.layer.voice em .now{display:none}
+.layer.voice.lit{background:var(--voice)}
+.layer.voice.lit em .was{display:none}
+.layer.voice.lit em .now{display:inline}
+.said{margin-top:34px;font-size:31px;line-height:1.4;font-weight:500;max-width:1250px}
+.said q{font-family:var(--serif);font-size:38px;quotes:"“" "”"}
+
+/* 7 two uses */
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
+.use{border-radius:24px;padding:44px 48px 48px;background:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.use p{font-size:30px;font-weight:600;color:var(--mute)}
+.use q{font-family:var(--serif);font-size:69px;line-height:1.02;quotes:"“" "”"}
+.use.ad{background:var(--ink);color:#fff}
+.use.ad p{color:var(--night-mute)}
+.use.ad q{color:var(--voice)}
+.verdict{margin-top:36px;display:flex;align-items:center;gap:30px;font-size:33px;font-weight:600}
+.verdict .sw{transform:scale(.8);transform-origin:left center;margin-right:-20px}
+
+/* 8 leaving */
+.leave{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:50px;align-items:start}
+.ledger{display:grid;gap:16px}
+.ledger .head{display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:600;padding:0 8px 18px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:26px 34px;border-radius:18px;background:#fff;font-size:32px;font-weight:600;transition:all .5s}
+.item span{font-weight:700;color:#1D7A4F}
+.off .item.stops{background:transparent;box-shadow:inset 0 0 0 2px var(--rule);color:var(--mute);text-decoration:line-through}
+.off .item.stops span{color:var(--stop);text-decoration:none}
+.off .item.open{background:var(--voice)}
+.off .item.open span{color:var(--ink)}
+.item .a{display:inline}.item .b{display:none}
+.off .item .a{display:none}.off .item .b{display:inline}
+.grill{font-size:31px;line-height:1.42;font-weight:500}
+.grill .serif{display:block;font-size:52px;line-height:1.04;margin-bottom:22px}
+
+/* 9 debate */
+.debate h2{font-size:68px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.side{border-radius:24px;padding:34px 40px 36px;background:#fff}
+.side.no{background:var(--ink);color:#fff}
+.side h3{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}
+.side .who-says{font-size:23px;font-weight:600;color:var(--mute);margin:10px 0 20px}
+.side.no .who-says{color:var(--night-mute)}
+.side ul{list-style:none;display:grid;gap:14px}
+.side li{font-size:29px;line-height:1.3;font-weight:500;padding-left:34px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--voice)}
+.insight{margin-top:26px;background:var(--voice);border-radius:20px;padding:22px 36px;font-family:var(--serif);font-size:36px;line-height:1.2}
+.insight b{display:block;font-family:var(--sans);font-size:21px;font-weight:700;margin-bottom:4px}
+
+/* 10 ladder */
+.ladder{margin-top:44px;display:grid;gap:14px;counter-reset:r}
+.rung{display:grid;grid-template-columns:86px 390px 1fr;align-items:center;gap:26px;padding:22px 34px;border-radius:18px;background:#fff;font-size:29px;font-weight:500}
+.rung::before{counter-increment:r;content:counter(r);font-family:var(--serif);font-size:54px;line-height:1;color:var(--mute)}
+.rung b{font-size:31px;font-weight:700}
+.rung q{font-family:var(--serif);font-size:36px;line-height:1.08;quotes:"“" "”"}
+.rung.ad{background:var(--voice)}
+.rung.ad::before{color:var(--ink)}
+.rung.exit{background:var(--ink);color:#fff}
+.rung.exit::before{content:"↩";color:var(--voice)}
+
+/* 11 limits */
+.limits{margin-top:56px;display:grid;gap:0}
+.limit{display:grid;grid-template-columns:520px 1fr;gap:50px;padding:34px 0;border-top:2px solid var(--ink);align-items:baseline}
+.limit b{font-family:var(--serif);font-weight:400;font-size:51px;line-height:1.02}
+.limit p{font-size:31px;line-height:1.4;font-weight:500}
+
+/* 12 close */
+.close{justify-content:center}
+.close h2{font-size:123px;line-height:.96;max-width:1350px}
+.close .rec{font-size:44px;line-height:1.3;margin-top:54px;max-width:1100px;font-weight:500}
+.close .rec b{color:var(--voice);font-weight:600}
+.close .thanks{position:absolute;right:124px;top:92px;font-size:24px;font-weight:600;color:var(--night-mute)}
+
+@media (prefers-reduced-motion:reduce){.step,.sw::after,.item,.opt{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="slide night call" data-wave="calm" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
+  <div class="call-text">
+    <div class="year">1985</div>
+    <p class="ask">An ad agency calls Bette Midler’s manager. Would she sing in a Ford commercial?</p>
+    <p class="no step" data-step="1">“We are not interested.”</p>
+    <p class="then step" data-step="2">So the agency hires her former backup singer, and tells her to <mark>“sound as much as possible like the Bette Midler record.”</mark></p>
+  </div>
+  <figure class="snap portrait"><img src="img/midler.jpg" alt="Bette Midler at a film premiere in 1979"><figcaption>Bette Midler, 1979</figcaption></figure>
+  <figure class="snap record step" data-step="2"><img src="img/midler-album.jpg" alt="Cover of Bette Midler’s album The Divine Miss M"><figcaption>The record, 1972</figcaption></figure>
+</section>
+
+<section class="slide night quote" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460, 463 (9th Cir. 1988)">
+  <blockquote>“To impersonate her voice is to pirate her identity.”</blockquote>
+  <div class="cost step" data-step="1">
+    <div><b>1985</b><p>A second singer, a studio, an ad budget.</p></div>
+    <div><b>Today</b><p>A laptop, and about ten minutes of her voice.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-wave="a">
+  <div class="by">Frank Fan <span>/ COM 558, Law of Digital Media</span></div>
+  <h1>Borrowed<br>voices</h1>
+  <p>Who gets to say yes when software can sing as you?</p>
+</section>
+
+<section class="slide demo" data-wave="a">
+  <h2>Same song, different singer.</h2>
+  <div class="row">
+    <div class="clip" data-id="h_m-BjrxmgI" data-start="0" data-voice="a" data-thumb="img/yt-delilah.jpg">
+      <div class="frame"><button class="dot" aria-label="Play Plain White T’s, the original"><i></i></button></div>
+      <img class="cover" src="img/delilah-single.jpg" alt="Cover of the single Hey There Delilah">
+      <div class="who"><img src="img/pwt.jpg" alt="Plain White T’s on stage in 2015"><p><b>Plain White T’s</b><span>“Hey There Delilah,” the original, 2006</span></p></div>
+    </div>
+    <div class="clip ai" data-id="-9Ado8D3A-w" data-start="0" data-voice="b" data-thumb="img/yt-kanye.jpg">
+      <div class="frame"><button class="dot" aria-label="Play the AI Kanye West version"><i></i></button></div>
+      <div class="who"><img src="img/kanye.jpg" alt="Kanye West in 2009"><p><b>“AI Kanye West”</b><span>A fan’s conversion, 2023. He never sang it.</span></p></div>
+    </div>
+  </div>
+  <div class="keeps step" data-step="1">
+    <p><b>Stays:</b> the melody, the timing, the feeling.</p>
+    <p><b>Changes:</b> the timbre. Who it sounds like.</p>
+  </div>
+</section>
+
+<section class="slide" data-wave="a">
+  <div class="two">
+    <div>
+      <p class="finding">Singers told us they were afraid of one thing: being used without permission.</p>
+      <p class="mute">50+ interviews for VocalSynth, 2023–24. Most would still license their voice for pay.</p>
+    </div>
+    <div class="step" data-step="1">
+      <div class="panel">
+        <small>Voice model settings</small>
+        <div class="line"><b>Allow commercial use</b><button class="sw" id="sw1" aria-pressed="false" aria-label="Allow commercial use"></button></div>
+      </div>
+      <p class="aside step" data-step="2">I thought this settled it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-wave="a" data-cite="17 U.S.C. § 114(b)|RCW 63.60.010|Midler v. Ford (9th Cir. 1988)">
+  <h2>What is she licensing?</h2>
+  <div class="layers">
+    <div class="layer"><b>The song</b><span>Words and melody</span><em>Copyright</em></div>
+    <div class="layer"><b>The recording</b><span>One performance, captured</span><em>Copyright</em></div>
+    <div class="layer voice" id="voiceLayer"><b>The voice</b><span>Who it sounds like</span><em><span class="was">No copyright</span><span class="now">Right of publicity</span></em></div>
+  </div>
+  <p class="said step" data-step="1"><q>We all have them.</q> Washington protects your name, <mark>voice</mark>, signature, photograph and likeness, and lets you license them.</p>
+</section>
+
+<section class="slide" data-wave="split" data-cite="RCW 63.60.050|Waits v. Frito-Lay, 978 F.2d 1093 (9th Cir. 1992)">
+  <h2>The same fifteen seconds.</h2>
+  <div class="uses">
+    <div class="use"><p>A single on Spotify</p><q>Mara sang this.</q></div>
+    <div class="use ad step" data-step="1"><p>A shoe ad</p><q>Mara recommends these shoes.</q></div>
+  </div>
+  <div class="verdict step" data-step="2"><button class="sw" aria-pressed="true" tabindex="-1" aria-hidden="true"></button><span>“Allow commercial use” says yes to both.</span></div>
+</section>
+
+<section class="slide" data-wave="a" id="leaveSlide" data-cite="RCW 63.60.010 (licensable in part)|Lehrman v. Lovo (S.D.N.Y. 2025)">
+  <h2>Then Mara wants out.</h2>
+  <div class="leave">
+    <div class="ledger" id="ledger">
+      <div class="head"><span>Mara’s listing</span><button class="sw" id="sw2" aria-pressed="true" aria-label="Mara’s listing"></button></div>
+      <div class="item stops">Demo in the catalog <span><i class="a">Live</i><i class="b">Stops</i></span></div>
+      <div class="item stops">New conversions <span><i class="a">Live</i><i class="b">Stops</i></span></div>
+      <div class="item open">Jules’s released single <span><i class="a">Live</i><i class="b">Nobody said</i></span></div>
+    </div>
+    <div class="grill step" data-step="2">
+      <span class="serif">The grill guy</span>
+      He starred in every how-to video, left for a competitor, then sent a cease and desist: stop using my face to sell your grills.
+    </div>
+  </div>
+</section>
+
+<section class="slide debate" data-wave="split" data-cite="RCW 63.60.010|Cal. Labor Code § 927|Tenn. ELVIS Act (2024)">
+  <h2>Should anyone be able to list a voice?</h2>
+  <div class="sides">
+    <div class="side yes">
+      <h3>Yes. Keep it open.</h3>
+      <p class="who-says">The case producers and new singers make</p>
+      <ul>
+        <li>A singer nobody has heard of gets paid work.</li>
+        <li>The tools are free and already in use. Licensed beats unlicensed.</li>
+        <li>The law already lets a person license a voice.</li>
+      </ul>
+    </div>
+    <div class="side no step" data-step="1">
+      <h3>No. Lock it down.</h3>
+      <p class="who-says">The case labels and performers’ unions make</p>
+      <ul>
+        <li>A checkbox can’t prove the voice is hers.</li>
+        <li>A cheap licensed voice replaces a paid session.</li>
+        <li>Once a file is out, nobody can pull it back.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="insight step" data-step="2"><b>What I take from it</b> Both sides are arguing about who says yes, and how often. Open is fine. A single yes is the problem.</p>
+</section>
+
+<section class="slide" data-wave="a" data-cite="RCW 63.60.050 (consent: oral or written, express or implied)">
+  <h2>One toggle becomes four permissions.</h2>
+  <div class="ladder">
+    <div class="rung step" data-step="1"><b>When she records</b><q>Make a model only I can hear.</q></div>
+    <div class="rung step" data-step="2"><b>When she likes it</b><q>Put my demo in the catalog.</q></div>
+    <div class="rung step" data-step="3"><b>When producers arrive</b><q>Release songs with my voice.</q></div>
+    <div class="rung ad step" data-step="4"><b>When a brand calls</b><q>Ask me. Show me the brand and the cut.</q></div>
+    <div class="rung exit step" data-step="5"><b>Before she signs</b><q>If I leave: no new songs. Released songs stay.</q></div>
+  </div>
+</section>
+
+<section class="slide" data-wave="calm" data-cite="NO FAKES Act (bill, not enacted)|2026 Wash. Laws ch. 69">
+  <h2>What a screen can’t fix.</h2>
+  <div class="limits">
+    <div class="limit"><b>Fifty answers</b><p>Voice rights are state law. There is no federal statute yet.</p></div>
+    <div class="limit step" data-step="1"><b>Files travel</b><p>The platform can stop the next export. It can’t recall the last one.</p></div>
+    <div class="limit step" data-step="2"><b>Someone else’s voice</b><p>A singer can upload an impression of a famous one.</p></div>
+  </div>
+</section>
+
+<section class="slide night close" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
+  <h2>In 1985, somebody at least called.</h2>
+  <p class="rec step" data-step="1">Keep the catalog open. <b>Make the product pick up the phone.</b></p>
+  <div class="thanks">Thank you. Frank Fan</div>
+</section>
+
+<div id="cite" aria-label="Law and cases on this slide"></div>
+<canvas id="wave" width="1600" height="260"></canvas>
+<button id="fs" aria-label="Enter full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button id="mic" aria-label="Let the background follow my voice" aria-pressed="false" title="Follow my voice (M)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<div id="chrome"><span id="count"></span><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+</main>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=0, step=0;
+
+  function fit(){
+    var s=Math.min(innerWidth/1600, innerHeight/900);
+    stage.style.transform='scale('+s+') translate(-50%,-50%)';
+  }
+  addEventListener('resize',fit); fit();
+
+  function maxStep(sl){var m=0;sl.querySelectorAll('[data-step]').forEach(function(e){m=Math.max(m,+e.dataset.step)});return m}
+  function hooks(){
+    var sl=slides[cur];
+    // slide-specific state driven by steps
+    var sw1=document.getElementById('sw1');
+    if(sl.contains(sw1)) sw1.setAttribute('aria-pressed', step>=2?'true':sw1.dataset.user||'false');
+    var vl=document.getElementById('voiceLayer');
+    if(sl.contains(vl)) vl.classList.toggle('lit',step>=1);
+    var opts=document.getElementById('opts');
+    if(sl.contains(opts)) opts.classList.toggle('picked',step>=2);
+    var led=document.getElementById('ledger');
+    if(sl.contains(led)){ setLeave(step>=1); }
+  }
+  function render(){
+    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+    var sl=slides[cur];
+    sl.querySelectorAll('[data-step]').forEach(function(e){e.classList.toggle('in',+e.dataset.step<=step)});
+    stage.classList.toggle('dark',sl.classList.contains('night'));
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    var cb=document.getElementById('cite'); cb.textContent=''; (sl.dataset.cite||'').split('|').forEach(function(c){ if(!c) return; var s=document.createElement('span'); s.textContent=c; cb.appendChild(s) });
+    setWave(sl.dataset.wave||'a'); hooks();
+    try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}
+    tell();
+  }
+  function next(){ stopAudio(); if(step<maxStep(slides[cur])){step++} else if(cur<slides.length-1){cur++;step=0} render() }
+  function prev(){ stopAudio(); if(step>0){step--} else if(cur>0){cur--;step=maxStep(slides[cur])} render() }
+  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+  function toggleFull(){
+    var d=document.documentElement;
+    if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document) }
+    else { var p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'}); if(p&&p.catch) p.catch(function(){}) }
+  }
+  function onFs(){ var on=!!fsEl(); stage.classList.toggle('full',on); document.getElementById('fs').setAttribute('aria-label',on?'Exit full screen':'Enter full screen'); fit() }
+  document.addEventListener('fullscreenchange',onFs); document.addEventListener('webkitfullscreenchange',onFs);
+  document.getElementById('fs').onclick=toggleFull;
+  // a clicked button must not keep keyboard focus, or Space/Enter would press it again
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button'); if(b) b.blur()},true);
+  document.getElementById('next').onclick=next;
+  // click the left part of the slide to go back, anywhere else to go forward (controls keep their own clicks)
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('button,a,iframe,input,.frame,#chrome')) return;
+    if(window.getSelection&&String(window.getSelection())) return;
+    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+    if(x<.35) prev(); else next();
+  });
+  document.getElementById('prev').onclick=prev;
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(document.activeElement&&document.activeElement.tagName==='BUTTON') document.activeElement.blur();
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
+    else if(k==='Home'){cur=0;step=0;render()}
+    else if(k==='End'){cur=slides.length-1;step=0;render()}
+    else if(k==='f'||k==='F'){ toggleFull() }
+    else if(k==='m'||k==='M'){toggleMic()}
+    else if(k==='1'){playVoice('a')} else if(k==='2'){playVoice('b')}
+  });
+  var m=/^#(\d+)(?:\.(\d+))?/.exec(location.hash);
+  if(m){cur=Math.min(slides.length-1,Math.max(0,m[1]-1));step=Math.min(maxStep(slides[cur]),+(m[2]||0))}
+
+  // toggles
+  var sw1=document.getElementById('sw1');
+  sw1.onclick=function(){var v=sw1.getAttribute('aria-pressed')!=='true';sw1.dataset.user=String(v);sw1.setAttribute('aria-pressed',String(v))};
+  function setLeave(off){
+    document.getElementById('ledger').classList.toggle('off',off);
+    document.getElementById('sw2').setAttribute('aria-pressed',String(!off));
+    if(slides[cur].id==='leaveSlide') setWave(off?'flat':'a');
+  }
+  document.getElementById('sw2').onclick=function(){ if(step<1){step=1}else{step=0} render() };
+
+  // ---------- the voice: a soft band of colour that breathes along the bottom of every slide ----------
+  var cv=document.getElementById('wave'), cx=cv.getContext('2d');
+  var W=800, H=130; cv.width=W; cv.height=H;
+  // level = how loud; mix = which timbre (0 = voice A, 1 = voice B)
+  var SHAPES={calm:{level:.38,mix:0}, a:{level:.55,mix:0}, b:{level:.85,mix:1}, split:{level:.7,mix:.5}, flat:{level:.05,mix:0}};
+  var target=SHAPES.a, now={level:.5,mix:0}, boost=0, t=0;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function setWave(n){target=SHAPES[n]||SHAPES.a}
+  var PAL_A=[[255,200,70],[255,150,95],[255,120,150]], PAL_B=[[160,120,255],[95,160,255],[255,120,190]];
+  var LOBES=[];
+  for(var c=0;c<3;c++) for(var j=0;j<6;j++) LOBES.push({c:c, x:((j+.5)/6)+(c-1)*.055, w:.07+.05*((j*7+c*3)%5)/4, a:.55+.45*((j*5+c*2)%4)/3, f:.5+.4*((j*3+c*5)%7)/6, p:(j*1.7+c*2.3)});
+  function lobeY(L,x){
+    var cxp=L.x+.05*Math.sin(t*L.f*.8+L.p), amp=L.a*(.6+.4*Math.sin(t*L.f*1.9+L.p*1.9));
+    var d=(x-cxp)/L.w; return Math.max(0,amp)*Math.exp(-d*d);
+  }
+  // optional: let the glow follow the speaker's voice (asks for the microphone only when the button is pressed)
+  var mic={on:false,stream:null,ctx:null,an:null,buf:null,level:0};
+  function toggleMic(){
+    var b=document.getElementById('mic');
+    if(mic.on){ mic.on=false; if(mic.stream) mic.stream.getTracks().forEach(function(x){x.stop()}); if(mic.ctx) mic.ctx.close(); mic.stream=mic.ctx=mic.an=null; b.setAttribute('aria-pressed','false'); return }
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ b.title='The microphone needs an https:// or localhost address'; return }
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}}).then(function(s){
+      mic.stream=s; mic.ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var src=mic.ctx.createMediaStreamSource(s); mic.an=mic.ctx.createAnalyser(); mic.an.fftSize=1024; src.connect(mic.an);
+      mic.buf=new Float32Array(mic.an.fftSize); mic.on=true; b.setAttribute('aria-pressed','true');
+    }).catch(function(){ b.setAttribute('aria-pressed','false'); b.title='Microphone access was not allowed' });
+  }
+  document.getElementById('mic').onclick=toggleMic;
+  function micLevel(){
+    mic.an.getFloatTimeDomainData(mic.buf);
+    var s=0; for(var i=0;i<mic.buf.length;i++) s+=mic.buf[i]*mic.buf[i];
+    var rms=Math.sqrt(s/mic.buf.length), v=Math.min(1,Math.max(0,(rms-.008)*9));
+    mic.level+=(v-mic.level)*(v>mic.level?.45:.12);   // quick to rise, slow to fall, like a level meter
+    return mic.level;
+  }
+  function draw(){
+    var goal=target.level; if(mic.on&&mic.an){ var mv=micLevel(); goal=target.level*.28+mv*.95; if(!still) t+=mv*.05 }
+    now.level+=(goal-now.level)*(mic.on?.35:.15); now.mix+=(target.mix-now.mix)*.05;
+    boost*=.96; if(!still) t+=.014+boost*.03;
+    cx.clearRect(0,0,W,H);
+    var dark=stage.classList.contains('dark'), A=(H-10)*Math.min(1.1,now.level*(1+boost*.35));
+    cx.globalCompositeOperation=dark?'lighter':'source-over';
+    for(var c=0;c<3;c++){
+      var ca=PAL_A[c], cb2=PAL_B[c], m=now.mix;
+      var r=Math.round(ca[0]+(cb2[0]-ca[0])*m), g=Math.round(ca[1]+(cb2[1]-ca[1])*m), bl=Math.round(ca[2]+(cb2[2]-ca[2])*m);
+      cx.fillStyle='rgba('+r+','+g+','+bl+','+(dark?.5:.42)+')';
+      cx.beginPath(); cx.moveTo(0,H);
+      for(var px=0;px<=W;px+=8){ var x=px/W, y=0; for(var k=0;k<LOBES.length;k++) if(LOBES[k].c===c) y+=lobeY(LOBES[k],x); cx.lineTo(px,H-Math.min(1,y)*A) }
+      cx.lineTo(W,H); cx.closePath(); cx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // ---------- real clips, played inside the slide with YouTube's own player ----------
+  var online=/^https?:/.test(location.protocol);
+  var clips=[].slice.call(document.querySelectorAll('.clip'));
+  clips.forEach(function(c){
+    c.querySelector('.frame').style.backgroundImage='url('+c.dataset.thumb+')';
+    c.querySelector('.dot').onclick=function(){playVoice(c.dataset.voice)};
+  });
+  function stopAudio(){
+    clips.forEach(function(c){
+      var f=c.querySelector('.frame'); f.classList.remove('playing');
+      var x=f.querySelector('iframe'); if(x) x.remove();
+      var s=f.querySelector('.stop'); if(s) s.remove();
+    });
+  }
+  function playVoice(name){
+    var c=document.querySelector('.clip[data-voice="'+name+'"]');
+    if(!c||!slides[cur].contains(c)) return;
+    var f=c.querySelector('.frame'), had=f.classList.contains('playing'); stopAudio(); if(had) return;
+    setWave(name); boost=1;
+    if(!online){ window.open('https://www.youtube.com/watch?v='+c.dataset.id+'&t='+c.dataset.start+'s','clip','width=1000,height=640'); return }
+    var x=document.createElement('iframe');
+    x.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; x.referrerPolicy='strict-origin-when-cross-origin';
+    x.src='https://www.youtube.com/embed/'+c.dataset.id+'?autoplay=1&rel=0&playsinline=1&start='+c.dataset.start;
+    var s=document.createElement('button'); s.className='stop'; s.textContent='Stop'; s.onclick=stopAudio;
+    f.appendChild(x); f.appendChild(s); f.classList.add('playing');
+  }
+
+  // ---------- link with the speaker script open in another tab or window of the same browser ----------
+  var ch=null; try{ ch=new BroadcastChannel('borrowed-voices') }catch(e){}
+  function tell(){ if(ch) ch.postMessage({type:'pos',slide:cur,step:step,total:slides.length}) }
+  if(ch) ch.onmessage=function(e){
+    var m=e.data||{};
+    if(m.type==='hello') tell();
+    else if(m.type==='cmd'){
+      if(m.cmd==='next') next(); else if(m.cmd==='prev') prev();
+      else if(m.cmd==='a'||m.cmd==='b') playVoice(m.cmd);
+      else if(m.cmd==='goto'){ stopAudio(); cur=Math.max(0,Math.min(slides.length-1,m.slide|0)); step=0; render() }
+    }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

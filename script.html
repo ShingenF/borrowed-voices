@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrowed voices: speaker script</title>
+<style>
+:root{--paper:#E7ECEF;--card:#fff;--ink:#132238;--mute:#5E6E82;--rule:#C9D1D9;--voice:#F4C430;--stop:#C2372B;
+  --serif:"Iowan Old Style","Charter","Palatino",Georgia,serif;
+  --sans:"Avenir Next","Avenir","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  --fs:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.bar .name{font-family:var(--serif);font-size:21px;font-weight:400;margin-right:auto;line-height:1}
+.bar button,.bar a{padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);text-decoration:none;white-space:nowrap}
+.bar button[aria-pressed="true"]{background:var(--voice);border-color:var(--voice);color:var(--ink)}
+.bar button:focus-visible,.bar a:focus-visible{outline:3px solid var(--voice);outline-offset:2px}
+#clock{font-variant-numeric:tabular-nums;min-width:108px;text-align:center}
+#link{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+body.linked #link{background:#2E9E6B}
+section{transition:opacity .3s}
+body.linked section:not(.live){opacity:.5}
+body.linked section.live .say > :not(.now){opacity:.38}
+body.linked section.live .say > .now.cue{box-shadow:0 0 0 3px var(--ink)}
+.head .num{cursor:pointer}
+
+.wrap{max-width:1240px;margin:0 auto;padding:36px 20px 120px}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,9vw,104px);line-height:.92;letter-spacing:-.02em}
+.intro p{max-width:760px;margin-top:18px;color:var(--mute);font-size:.82em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{font-size:15px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--card)}
+
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:56px;padding-top:26px;border-top:2px solid var(--ink)}
+@media (min-width:1080px){section{grid-template-columns:minmax(0,1fr) 370px;gap:48px}}
+.head{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.head .num{font-family:var(--serif);font-size:52px;line-height:.9;color:var(--mute)}
+.head h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1}
+.head .time{margin-left:auto;font-size:16px;font-weight:700;background:var(--ink);color:#fff;padding:5px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+.say{display:grid;gap:.72em;align-content:start}
+.pair .en{font-weight:500;font-size:1em;line-height:1.42}
+.pair .zh{color:var(--mute);font-size:.8em;line-height:1.55;margin-top:.12em}
+.pair.read .en{font-family:var(--serif);font-size:1.27em;line-height:1.15}
+.cue{justify-self:start;font-size:.72em;font-weight:700;background:var(--voice);padding:5px 14px 5px 12px;border-radius:999px;line-height:1.35}
+.cue small{font-weight:500;font-size:1em;opacity:.75;margin-left:.5em}
+body.no-zh .zh,body.no-zh .cue small{display:none}
+body.no-notes aside{display:none}
+body.no-notes section{grid-template-columns:minmax(0,820px)}
+
+aside{display:grid;gap:12px;align-content:start;font-size:16.5px;line-height:1.5}
+aside h3{font-size:14px;font-weight:700;color:var(--mute)}
+.note{background:var(--card);border-radius:14px;padding:16px 18px}
+.note b{display:block;font-size:17.5px;margin-bottom:4px}
+.note p + p{color:var(--mute);margin-top:4px}
+.note a{font-size:14px;color:var(--mute);display:inline-block;margin-top:6px}
+
+.qa{margin-top:70px;padding-top:26px;border-top:2px solid var(--ink)}
+.qa h2,.src h2{font-family:var(--serif);font-weight:400;font-size:43px;line-height:1}
+.qa .sub{color:var(--mute);font-size:.8em;margin-top:6px}
+.qgrid{display:grid;gap:14px;margin-top:24px}
+@media (min-width:900px){.qgrid{grid-template-columns:1fr 1fr}}
+.q{background:var(--card);border-radius:16px;padding:20px 22px;font-size:18px;line-height:1.5}
+.q h4{font-size:20px;line-height:1.3}
+.q h4 + .zh{margin-bottom:10px}
+.q .zh{color:var(--mute);font-size:.88em}
+.src{margin-top:70px;padding-top:26px;border-top:2px solid var(--ink);font-size:16px;line-height:1.5}
+.src ol{margin:20px 0 0 22px;display:grid;gap:8px;max-width:900px}
+.src a{color:var(--mute);word-break:break-all}
+@media print{.bar,.jump{display:none}body{background:#fff;font-size:13pt}section{break-inside:avoid-page;margin-top:24px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="name">Borrowed voices</span>
+  <span id="link" title="Open the slides in another tab or window of this browser">Slides not linked</span>
+  <span id="clock">00:00</span>
+  <button id="timer" aria-pressed="false">Start timer</button>
+  <button id="zh" aria-pressed="true">中文</button>
+  <button id="notes" aria-pressed="true">Concept notes</button>
+  <button id="minus" aria-label="Smaller text">A−</button>
+  <button id="plus" aria-label="Larger text">A+</button>
+  <a href="deck.html" target="deck">Open slides</a>
+</div>
+<div class="wrap">
+  <div class="intro">
+    <h1>Speaker script</h1>
+    <p>Twelve slides, about ten minutes. Yellow tags mark each click. Open the slides in another tab or window of this browser and this page follows them: the part you are on scrolls into view, and the arrow keys, Space or a clicker pressed here turn the slides. The concept notes sit beside the script, so you can glance at them when someone asks a question and skip them otherwise.<br>共 12 页，约 10 分钟。黄色标签是每一次翻页或点击。在同一个浏览器的另一个标签页或窗口里打开幻灯片，这一页就会自动跟随：讲到哪里，对应的段落会滚到眼前；在这一页按方向键、空格或翻页笔，幻灯片也会翻页。概念说明放在讲稿旁边，被问到时再看，平时可以直接略过。</p>
+    <div class="jump" id="jump"></div>
+  </div>
+  <div id="script"></div>
+
+  <div class="qa" id="qa">
+    <h2>If someone asks</h2>
+    <p class="sub">Short answers you can say out loud.<br>可以直接说出口的简短回答。</p>
+    <div class="qgrid" id="qgrid"></div>
+  </div>
+
+  <div class="src" id="sources">
+    <h2>Sources</h2>
+    <ol id="srclist"></ol>
+  </div>
+</div>
+
+<script>
+var C=function(en,zh){return {cue:en,zh:zh}}, R=function(en,zh){return {read:true,en:en,zh:zh}};
+var S=[
+{t:"The phone call",time:"0:00 – 0:48",say:[
+ ["I want to start with a phone call from 1985.","我想从 1985 年的一通电话讲起。"],
+ ["An ad agency is making TV commercials for Ford, and they want Bette Midler to sing in one.","一家广告公司在给福特拍电视广告，想请贝特·米德勒 /bɛt ˈmɪdlər/ 来唱其中一支。"],
+ ["So they call her manager.","于是他们打电话给她的经纪人。"],
+ ["He asks one question: “Is it a commercial?”","经纪人只问了一句：“是广告吗？”"],
+ ["They say yes.","对方说是。"],
+ C("Click: “We are not interested.”","点击：出现“我们没兴趣”"),
+ ["And he says, “We are not interested.”","他回答：“我们没兴趣。”"],
+ C("Click: the second call","点击：出现第二通电话"),
+ ["So the agency makes a second call. They call Ula Hedwig, who was Midler’s backup singer for ten years.","于是广告公司又打了第二通电话，打给乌拉·赫德维格 /ˈuːlə ˈhɛdwɪɡ/。她给米德勒 /ˈmɪdlər/ 当了十年伴唱。"],
+ ["They play her the record and tell her to sound as much like it as possible.","他们把唱片放给她听，要她唱得尽可能像。"],
+ ["The ad goes on the air, and people tell Midler it sounded exactly like her.","广告播出后，不少人告诉米德勒，那听起来完全就是她。"],
+ ["She sues.","她起诉了。"]
+],notes:[
+ {b:"Midler v. Ford Motor Co.",en:"849 F.2d 460 (9th Cir. 1988). The agency was Young & Rubicam. The song was “Do You Want To Dance.” The agency had a license for the song itself.",zh:"第九巡回上诉法院 1988 年判决。广告公司是 Young & Rubicam，歌曲是《Do You Want To Dance》。广告公司已经拿到了这首歌本身的许可。"},
+ {b:"How narrow the ruling is",en:"The court only held that deliberately imitating the distinctive voice of a widely known professional singer to sell a product is a tort in California. A jury later awarded Midler $400,000.",zh:"法院只认定：为了卖产品而故意模仿一位广为人知的职业歌手的独特嗓音，在加州构成侵权。陪审团后来判给米德勒 40 万美元。"}
+]},
+{t:"The sentence",time:"0:48 – 1:11",say:[
+ ["And a federal appeals court writes this sentence.","联邦上诉法院写下了这句话。"],
+ R("“To impersonate her voice is to pirate her identity.”","“冒充她的声音，就是盗用她的身份。”"),
+ ["But look at what it took to borrow her voice back then.","不过看看当年要借用她的声音，得花多大力气。"],
+ C("Click: 1985 and today","点击：出现 1985 与今天的对比"),
+ ["A second singer, a recording studio, and an ad budget.","得再找一位歌手，租一间录音棚，还要有一笔广告预算。"],
+ ["Today it takes a laptop and about ten minutes of her voice.","今天只需要一台笔记本电脑，外加大约十分钟她的声音。"]
+],notes:[
+ {b:"“About ten minutes”",en:"The open-source tool RVC recommends at least 10 minutes of clean audio to train a voice. That is a minimum for a usable model, and more audio sounds better.",zh:"开源工具 RVC 建议至少用 10 分钟的干净音频来训练一个声音。这是做出可用模型的下限，音频越多效果越好。"},
+ {b:"The full passage",en:"“A voice is as distinctive and personal as a face. The human voice is one of the most palpable ways identity is manifested.”",zh:"“声音和面孔一样独特，一样属于个人。人的声音是身份最直接可感的表现方式之一。”"}
+]},
+{t:"Who I am",time:"1:11 – 1:35",say:[
+ ["I know this because I helped design a tool that does it.","我之所以清楚，是因为我参与设计过这样一个工具。"],
+ ["I’m Frank. Two years ago I was a UX intern at an AI startup, and I was the only designer.","我是 Frank。两年前我在一家 AI 创业公司做 UX 实习生，也是团队里唯一的设计师。"],
+ ["We were building a product called VocalSynth.","我们当时在做一个叫 VocalSynth 的产品。"],
+ ["So my question tonight is this: when software can sing as you, who gets to say yes?","所以今晚我想问的是：当软件能用你的声音唱歌时，谁有权说“可以”？"]
+],notes:[
+ {b:"VocalSynth",en:"A design concept from my internship, late 2023 to mid-2024. Singers contribute voice models and set terms. Producers use those models to change the voice on a vocal track.",zh:"我实习期间（2023 年底到 2024 年中）做的产品设计。歌手提供声音模型并设定使用条件，制作人用这些模型替换人声轨里的嗓音。"}
+]},
+{t:"What the technology does",time:"1:35 – 2:59",say:[
+ ["First, what this technology does. It’s called singing voice conversion.","先说这项技术是做什么的。它叫歌声转换。"],
+ ["Here’s a song you probably know. Plain White T’s, “Hey There Delilah.”","这首歌你们多半听过：纯白T恤乐队（Plain White T’s） /pleɪn waɪt tiːz/ 的《Hey There Delilah》 /heɪ ðɛr dɪˈlaɪlə/。"],
+ C("Press play on the left clip (or key 1). About ten seconds, then press Stop.","点左边片段的播放键（或按数字键 1）。放十秒左右，再点 Stop。"),
+ ["Now the same song, in Kanye West’s voice.","下面是同一首歌，换成了坎耶·韦斯特 /ˈkɑːnjeɪ wɛst/ 的声音。"],
+ C("Press play on the right clip (or key 2). About ten seconds, then Stop.","点右边片段的播放键（或按数字键 2）。十秒左右，再点 Stop。"),
+ ["Kanye never sang that.","坎耶 /ˈkɑːnjeɪ/ 从来没唱过这首歌。"],
+ ["In 2023, a fan took a recording of someone else singing it, and ran it through a model trained on Kanye’s voice.","2023 年，有歌迷拿了一段别人翻唱的录音，放进一个用坎耶的声音训练出来的模型里转换。"],
+ C("Click: what stays, what changes","点击：出现“保留什么、改变什么”"),
+ ["Same melody, same timing. What changed is the timbre.","旋律没变，节奏也没变，变的是音色。"],
+ ["Timbre is how you know it’s your mom on the phone before she says who it is.","音色就是：电话一接通，对方还没说自己是谁，你就知道是你妈。"],
+ ["As far as I can tell, nobody asked Kanye.","据我所知，没有人问过坎耶。"],
+ ["VocalSynth was meant to be the version where the singer is the one who decides.","VocalSynth 想做的，是由歌手自己来做决定的那个版本。"],
+ ["So picture two people. Mara is a singer who lists her voice. Jules is a producer who pays to use it.","所以请想象两个人。玛拉 /ˈmɑːrə/ 是把自己声音上架的歌手，朱尔斯 /dʒuːlz/ 是付费使用的制作人。"]
+],notes:[
+ {b:"The two clips",en:"Left: Plain White T’s official video for “Hey There Delilah” (2006). Right: “Hey There Delilah but it’s Kanye’s Voice (So Vits SVC),” uploaded March 27, 2023, about 1.3 million views. Its description links the base track it converted and lists donation links.",zh:"左边：纯白T恤乐队（Plain White T’s）《Hey There Delilah》官方 MV（2006 年）。右边：《Hey There Delilah but it’s Kanye’s Voice (So Vits SVC)》，2023 年 3 月 27 日上传，约 130 万次播放。视频简介里给出了被转换的原始翻唱链接，还列了打赏链接。"},
+ {b:"Why this clip",en:"It is the same demo I linked in my VocalSynth case study. So-VITS-SVC is one of the open-source tools the product was designed to replace.",zh:"这就是我在 VocalSynth 作品集里引用的那条演示视频。So-VITS-SVC 正是这个产品想要取代的开源工具之一。"},
+ {b:"Can I play these in class?",en:"What we heard in class on November 24: a short clip in a class project is almost always fair use. The answer changes if the same project goes into a portfolio or a commercial product. Both clips play in YouTube’s own player.",zh:"11 月 24 日课上的说法是：课堂项目里放一小段片段，几乎都属于合理使用。同一个项目如果放进作品集或者商业产品，答案就会变。两段片段都是用 YouTube 自己的播放器播放的。"},
+ {b:"Voice conversion is not text-to-music",en:"Tools like Suno write a whole song from a prompt. Voice conversion starts from a real sung performance and only changes who it sounds like.",zh:"Suno 这类工具是根据提示词生成整首歌。歌声转换则从一段真人演唱出发，只改变听起来是谁在唱。"},
+ {b:"Mara and Jules are made up",en:"They are fictional, so I can follow one voice through the rest of the talk.",zh:"两人都是虚构的，方便我用同一个声音把后面的内容串起来。"}
+]},
+{t:"The toggle",time:"2:59 – 3:35",say:[
+ ["Before I designed anything, our team talked to more than fifty people, including singers and voice actors.","动手设计之前，我们团队访谈了五十多个人，其中有歌手，也有配音演员。"],
+ ["They were afraid of one thing: their voice being used without their permission.","他们只怕一件事：自己的声音未经同意就被拿去用。"],
+ ["But most of them would still share their voice, if it was licensed and they got paid.","但只要有授权、能拿到报酬，多数人还是愿意分享自己的声音。"],
+ C("Click: the settings panel","点击：出现设置面板"),
+ ["I added a toggle. Allow commercial use.","我加了一个开关：允许商业使用。"],
+ C("Click: the toggle turns on","点击：开关打开"),
+ ["I honestly thought that settled it.","说实话，我当时觉得问题解决了。"],
+ ["Then I took this class, and I found out that one toggle was hiding three questions.","后来上了这门课，我才发现这一个开关背后藏着三个问题。"]
+],notes:[
+ {b:"What the research found",en:"Contributors wanted to set price separately from commercial permission. Some wanted to keep large companies out. The licensing controls sat in Advanced Settings.",zh:"声音提供者希望把“定价”和“是否允许商用”分开设置，还有人不想让大公司使用。授权设置当时放在“高级设置”里。"}
+]},
+{t:"Question one: what is she licensing?",time:"3:35 – 4:28",say:[
+ ["Question one. What is Mara actually licensing?","第一个问题：玛拉 /ˈmɑːrə/ 授权出去的到底是什么？"],
+ ["This class taught me that every recorded song carries two copyrights: one in the song, and one in the recording.","这门课教给我，每首录好的歌都带着两项版权：一项在词曲，一项在录音。"],
+ ["Her voice is neither one.","而她的声音两样都不是。"],
+ ["The Midler court said it in five words: “A voice is not copyrightable.”","米德勒 /ˈmɪdlər/ 案的法院说得很干脆：“声音不受版权保护。”"],
+ ["So what did Midler win on?","那米德勒是凭什么赢的？"],
+ C("Click: the voice row turns yellow","点击：“声音”一行变黄"),
+ ["A California common-law right, the one we now call the right of publicity.","凭的是加州普通法上的一项权利，也就是我们现在说的公开权。"],
+ ["Last week in class I wrote one thing down: you don’t have to be famous. We all have these rights.","上周课上我记下了一句话：不需要是名人，这些权利我们每个人都有。"],
+ ["Washington’s statute lists them: name, voice, signature, photograph, likeness. And it says you can license them.","华盛顿州的法律把它们列了出来：姓名、声音、签名、照片、形象。法律还写明，这些权利可以许可给别人使用。"],
+ ["So my toggle stands on a real right, and Mara holds it even if nobody has heard of her.","所以我的开关背后有一项真实的权利，就算没人听说过玛拉，这项权利也在她手里。"],
+],notes:[
+ {b:"Two copyrights",en:"The musical composition (melody and lyrics) and the sound recording (one captured performance). Copyright Office Circular 56A uses “Respect” and Aretha Franklin’s recording of it as the example.",zh:"音乐作品（旋律和歌词）与录音制品（某一次被录下来的演唱）。美国版权局第 56A 号通告举的例子是《Respect》这首歌，和艾瑞莎·富兰克林 /əˈriːθə ˈfræŋklɪn/ 录的那一版。"},
+ {b:"Why a sound-alike is not copyright infringement",en:"17 U.S.C. § 114(b): the rights in a recording do not reach a new recording made of other sounds, even if those sounds imitate the original.",zh:"美国版权法第 114(b) 条：录音制品的权利不及于另行录制的其他声音，哪怕这些声音是在模仿原录音。"},
+ {b:"Washington’s statute",en:"RCW 63.60.010 and 63.60.040: every individual has a property right in their name, voice, signature, photograph and likeness. It is transferable and licensable, in whole or in part. It lasts 10 years after death for an individual and 75 for a “personality.”",zh:"《华盛顿州法典》第 63.60.010 条和第 63.60.040 条：每个人对自己的姓名、声音、签名、照片和形象享有财产权，可以全部或部分转让、许可。普通人去世后保护 10 年，具有商业价值的“人物”保护 75 年。"},
+ {b:"New in 2026",en:"Since June 11, 2026 the statute also covers a “forged digital likeness”: audio so realistic it is likely to fool a reasonable person into thinking it is genuine. The penalty is now $3,000 plus actual damages.",zh:"自 2026 年 6 月 11 日起，该法还涵盖“伪造的数字形象”：逼真到很可能让一般人信以为真的音频。罚则现为 3,000 美元民事罚款，另加实际损失。"}
+]},
+{t:"Question two: which “commercial”?",time:"4:28 – 5:16",say:[
+ ["Question two is about the word “commercial.”","第二个问题出在“商业”这个词上。"],
+ ["Mara turns the toggle on. Jules makes a single with her voice and puts it on Spotify. Mara gets paid.","玛拉 /ˈmɑːrə/ 打开了开关。朱尔斯 /dʒuːlz/ 用她的声音做了一首单曲，放上 Spotify，玛拉拿到了报酬。"],
+ ["Then a shoe company emails Jules. They love the chorus, and they want fifteen seconds of it for an ad.","后来一家鞋企给朱尔斯发邮件，说很喜欢那段副歌，想截十五秒放进广告。"],
+ C("Click: the shoe ad","点击：出现鞋类广告"),
+ ["Same notes. Same file.","音符一样，文件也是同一个。"],
+ ["But the single tells people, “Mara sang this.” The ad tells people, “Mara recommends these shoes.”","可是单曲告诉听众的是“这是玛拉唱的”，广告告诉观众的是“玛拉推荐这双鞋”。"],
+ ["In this class we learned that the right of publicity is the right to control which products you endorse.","我们在这门课上学到，公开权就是你有权决定自己为哪些产品代言。"],
+ C("Click: the toggle says yes to both","点击：开关对两者都说“可以”"),
+ ["And my toggle says yes to both.","而我的开关对这两件事都说了“可以”。"],
+ ["Midler at least got a phone call. Nobody called Mara. A setting answered for her.","米德勒 /ˈmɪdlər/ 至少还接到过一通电话。根本没人给玛拉打电话，是一个设置项替她回答了。"]
+],notes:[
+ {b:"The ad needs other permissions too",en:"The brand also needs the song (a sync license) and the recording (a master use license). Mara’s yes covers neither, and neither covers Mara.",zh:"品牌还需要词曲的许可（同步许可）和录音的许可（母带使用许可）。玛拉的同意管不到这两样，这两样的许可也管不到玛拉。"},
+ {b:"Waits v. Frito-Lay (1992)",en:"A radio ad for Doritos used a Tom Waits sound-alike. Waits famously refused all commercials. The jury awarded about $2.4 million, and the court upheld a false endorsement claim under the Lanham Act.",zh:"一则多力多滋的电台广告用了模仿汤姆·威茨 /tɑːm weɪts/ 的声音。威茨 /weɪts/ 一向拒绝所有广告。陪审团判赔约 240 万美元，法院支持了《兰哈姆法》下的虚假代言主张。"},
+ {b:"Does an “AI-generated” label fix it?",en:"A label tells listeners how the audio was made. It says nothing about whether Mara agreed to stand next to the product.",zh:"标注“AI 生成”只是告诉听众这段音频是怎么做出来的，说明不了玛拉是否同意站在这个产品旁边。"}
+]},
+{t:"Question three: can she leave?",time:"5:16 – 6:02",say:[
+ ["Question three. A year later, Mara wants out.","第三个问题：一年后，玛拉 /ˈmɑːrə/ 想退出。"],
+ C("Click (or flip the switch): the listing goes off","点击（或拨动开关）：下架她的声音"),
+ ["Her demo comes down. New conversions stop. Fine.","她的试听下架了，新的转换也停了，这都没问题。"],
+ ["What about the single Jules already released? My toggle never said.","那朱尔斯 /dʒuːlz/ 已经发行的那首单曲呢？我的开关从来没交代过。"],
+ C("Click: the grill guy","点击：出现“烤炉小哥”"),
+ ["In this class we heard about a company that sells grills. One employee was great on camera, so he starred in all the how-to videos.","这门课上讲过一家卖烤炉的公司。有位员工很上镜，所以教学视频全是他出镜。"],
+ ["Then he left for a competitor and sent a cease and desist letter: stop using my face to sell your grills.","后来他跳槽去了竞争对手那里，还发来一封停止侵权函：别再用我的脸卖你们的烤炉。"],
+ ["A voice model is that problem, multiplied.","声音模型是同一个问题，只是放大了很多倍。"],
+ ["The grill company had a few videos. Mara’s voice could be in two hundred songs by people she has never met.","烤炉公司只有几条视频。玛拉的声音却可能出现在两百首歌里，而那些作者她一个都没见过。"]
+],notes:[
+ {b:"Why the law doesn’t settle this",en:"What survives after she leaves is a contract question. It depends on what the license said when the producer bought it, so the product has to say it up front to both sides.",zh:"她退出之后哪些使用还能继续，是合同问题，取决于制作人购买时许可条款怎么写。所以产品必须事先向双方讲清楚。"},
+ {b:"A real example of scope",en:"Lehrman v. Lovo (S.D.N.Y. 2025): two voice actors were paid $1,200 and $400 on Fiverr for recordings they were told were for research or internal use only. They allege the recordings became commercial AI voices. The contract claims survived a motion to dismiss. The case was paused in 2026 when Lovo filed for bankruptcy.",zh:"莱尔曼 /ˈlɛrmən/ 诉 Lovo 案（纽约南区联邦法院，2025 年）：两位配音演员在 Fiverr 上分别以 1,200 美元和 400 美元接单录音，对方称仅用于研究或内部使用。他们主张这些录音后来被做成了商用 AI 声音。合同方面的主张挺过了驳回动议。2026 年 Lovo 申请破产，案件中止。"}
+]},
+{t:"Two sides",time:"6:02 – 7:24",say:[
+ ["So, should anyone be able to list a voice?","那么，是不是谁都可以把声音上架？"],
+ ["People I respect disagree, so here are both sides.","我尊重的人在这件事上看法并不一致，所以我把两边都讲一下。"],
+ ["The case for keeping it open comes from producers and from singers who are just starting out.","主张保持开放的，是制作人和刚起步的歌手。"],
+ ["First, access. A singer nobody has heard of can get paid work without waiting for a label to call.","第一是机会。没人听说过的歌手不用等唱片公司来电话，也能接到有报酬的工作。"],
+ ["Second, it’s happening anyway. You just heard Kanye. The tools are free, and a market with licenses beats a market without them.","第二，这件事反正已经在发生了。刚才你们听到了坎耶 /ˈkɑːnjeɪ/。工具是免费的，有授权的市场总比没有授权的好。"],
+ ["Third, the law already allows it. In Washington, your voice is yours to license.","第三，法律本来就允许。在华盛顿州，你的声音由你自己决定许可给谁。"],
+ C("Click: the other side","点击：出现反方"),
+ ["The case for locking it down comes from record labels and performers’ unions.","主张收紧的，是唱片公司和演艺人员工会。"],
+ ["First, a checkbox can’t prove the voice is hers.","第一，一个勾选框证明不了那个声音就是她本人的。"],
+ ["Second, a cheap licensed voice can replace a paid session. That’s why the actors’ union bargained for consent and pay.","第二，便宜的授权声音可能顶掉一场有报酬的录音。所以演员工会才在谈判中争取到“须经同意、须付报酬”。"],
+ ["Third, once a file is out, nobody can pull it back.","第三，文件一旦流出去，谁也收不回来。"],
+ ["I think both sides have their facts right.","我觉得两边说的事实都没错。"],
+ C("Click: what I take from it","点击：出现我的结论"),
+ ["Here’s what I take from it. They are arguing about the same thing: who gets to say yes, and how often.","我从中得出的结论是：两边争的其实是同一件事——谁有权说“可以”，以及要说几次。"],
+ ["Keeping it open is fine. Asking only once is the problem.","保持开放没有问题，问题出在只问一次。"]
+],notes:[
+ {b:"Three business models behind the debate",en:"Open with no permission (what the internet did: the fake Drake song in 2023 reached 15 million TikTok views before it was pulled). Closed, with artists signed one by one. Open with permission built in, which is what I recommend.",zh:"开放且不问许可（互联网自己的做法：2023 年那首假德雷克 /dreɪk/ 歌曲下架前在 TikTok 上有 1500 万次播放）；封闭，逐个签约；开放并把许可做进产品，这是我推荐的做法。"},
+ {b:"The union’s terms",en:"SAG-AFTRA’s 2023 TV and film contract requires consent and compensation for digital replicas. Its 2025 video game agreement requires companies to tell performers how AI will be used and get written approval.",zh:"美国演员工会 2023 年的影视合约要求，使用数字复制品须取得同意并支付报酬。2025 年的电子游戏协议要求公司告知演员将如何使用 AI，并取得书面同意。"},
+ {b:"California Labor Code § 927",en:"For a new replica performance fixed on or after January 1, 2025, a contract clause can be unenforceable if the replica replaces work the person would have done, the uses are not described specifically, and the person had no lawyer or union representing them.",zh:"对于 2025 年 1 月 1 日及以后录制的新的复制品表演：如果复制品顶替了本人原本会做的工作、合同对用途的描述不够具体，而且本人没有律师或工会代表，相关合同条款可能无法执行。"},
+ {b:"Licensed voices already exist",en:"Grimes offered her own voice in 2023 for a 50% split of master royalties. Kits AI sells licensed artist voices and has paid contributors per downloaded minute.",zh:"格莱姆斯 /ɡraɪmz/ 在 2023 年开放了自己的声音，条件是分走母带版税的 50%。Kits AI 出售获得授权的歌手声音，并按下载分钟数向声音提供者付费。"},
+ {b:"Tennessee’s ELVIS Act",en:"In force since July 1, 2024. It adds voice to the state’s publicity right and reaches tools whose primary purpose is producing a particular person’s voice without authorization.",zh:"2024 年 7 月 1 日生效。它把声音纳入该州的公开权，还管到那些主要用途就是未经授权生成特定人声音的工具。"}
+]},
+{t:"One toggle becomes four permissions",time:"7:24 – 8:33",say:[
+ ["So here’s the fix. My one toggle becomes four permissions, each asked at a different moment.","解决办法是这样的：我那一个开关，拆成四项许可，每一项在不同的时刻问。"],
+ C("Click: when she records","点击：她录音的时候"),
+ ["When she records, Mara says: make a model only I can hear. Nobody else touches it yet.","录音的时候，玛拉 /ˈmɑːrə/ 说：做一个只有我自己能听的模型，别人暂时都碰不到。"],
+ C("Click: when she likes it","点击：她满意的时候"),
+ ["When she likes how it sounds: put my demo in the catalog.","觉得效果满意了：把我的试听放进声音库。"],
+ C("Click: when producers arrive","点击：制作人来的时候"),
+ ["When producers show up: you can release songs with my voice.","制作人来了：可以用我的声音发行歌曲。"],
+ C("Click: when a brand calls","点击：品牌找上门的时候"),
+ ["And when a brand calls: ask me. Show me the brand and the actual cut, every time.","品牌找上门的时候：来问我。每一次都让我看到是哪个品牌，听到实际要用的那一版。"],
+ ["That’s the phone call from 1985, built into the product.","这就是把 1985 年的那通电话做进了产品里。"],
+ ["The fair objection is speed. A producer on a Friday deadline can’t wait three days for a singer who is on tour.","对这一点最有道理的反对意见是速度。制作人周五就要交片，等不了一位正在巡演的歌手三天。"],
+ ["So only brand ads wait. Songs go out on the terms she already set.","所以只有品牌广告需要等，歌曲按她事先设好的条件直接发行。"],
+ C("Click: before she signs","点击：她签字之前"),
+ ["And before she signs anything, she sees what happens if she leaves: no new songs, and released songs stay up.","在她签任何东西之前，她会先看到退出之后的结果：不会再有新歌，已经发行的歌保留。"],
+],notes:[
+ {b:"Why ask per campaign",en:"Two shoe brands can mean very different things to a singer. A category checkbox like “apparel” can’t show her the sponsor or the cut. The cost is speed, so the product should show producers her usual reply time.",zh:"同样是鞋类品牌，对歌手的意义可能完全不同。只勾选“服饰”这种类别，她看不到赞助商是谁，也听不到实际的版本。代价是速度变慢，所以产品应该向制作人显示她通常多久回复。"},
+ {b:"The law asks for less than this",en:"In Washington, consent can be written or oral, express or implied. Asking in writing each time goes beyond the legal minimum, which is the point: it leaves a record both sides can check.",zh:"在华盛顿州，同意可以是书面或口头的，也可以是明示或默示的。每次都书面询问，其实高于法律的最低要求。这样做的意义在于留下一份双方都能核对的记录。"},
+ {b:"Recording as proof",en:"The product already asks singers to read a script line by line. That same session can show the voice is really hers.",zh:"产品本来就让歌手逐句朗读脚本来录音。这同一段录制过程，也能用来证明声音确实是她本人的。"}
+]},
+{t:"What a screen can’t fix",time:"8:33 – 9:06",say:[
+ ["Now, the things a screen can’t fix.","接下来说说一块屏幕解决不了的事。"],
+ ["Voice rights are state law, so there are fifty answers. Congress has a bill, but it hasn’t passed.","声音方面的权利属于州法，所以有五十种答案。国会有一项法案，但还没有通过。"],
+ C("Click: files travel","点击：出现“文件会流走”"),
+ ["Files travel. The platform can block the next export, but it can’t pull back an ad that’s already on TV.","文件是会流走的。平台可以拦住下一次导出，却收不回已经在电视上播出的广告。"],
+ C("Click: someone else’s voice","点击：出现“别人的声音”"),
+ ["And a singer can upload a very good impression of someone famous.","另外，歌手完全可以上传一段模仿名人模仿得很像的声音。"],
+ ["Then her yes isn’t hers to give. Catching that takes a human reviewer.","这时候，这个“同意”就轮不到她来给了。要发现这种情况，得靠真人审核。"]
+],notes:[
+ {b:"The federal bill",en:"The NO FAKES Act would create a federal right in a person’s voice and likeness. It has been introduced more than once and, as far as I could find this week, has not become law.",zh:"《NO FAKES 法案》拟在联邦层面设立个人声音与形象的权利。它已多次被提出；就我本周查到的资料，尚未成为法律。"},
+ {b:"The Copyright Office agrees",en:"Its July 2024 report on digital replicas says a voice is outside copyright and that a new federal law is “urgently needed.”",zh:"版权局 2024 年 7 月关于数字复制品的报告指出，声音不在版权保护范围内，并称“迫切需要”新的联邦立法。"},
+ {b:"A case to watch",en:"In November 2026, Elvis Presley Enterprises and a group of song owners reportedly sued the AI music company Suno. One of the five claims is under the ELVIS Act. I’ve only read press coverage, so I’d call it reported.",zh:"据报道，2026 年 11 月猫王遗产管理公司和一批歌曲权利人起诉了 AI 音乐公司 Suno，五项主张中有一项依据的是 ELVIS 法案。我只看过媒体报道，所以只能说“据报道”。"}
+]},
+{t:"Back to 1985",time:"9:06 – 9:34",say:[
+ ["So let me go back to 1985.","让我回到 1985 年。"],
+ ["The agency did a lot wrong. But somebody at least called, and Midler got to say no.","那家广告公司做错了很多事。但至少有人打了电话，米德勒 /ˈmɪdlər/ 有机会说“不”。"],
+ ["With AI, the risk is that nobody calls at all, because a toggle said yes two years ago.","有了 AI，风险在于压根没人打电话，因为两年前有个开关已经说过“可以”了。"],
+ C("Click: the recommendation","点击：出现建议"),
+ ["So here’s my recommendation. Keep the catalog open, and make the product pick up the phone.","所以我的建议是：让声音库保持开放，让产品来打这通电话。"],
+ ["Thank you.","谢谢大家。"]
+],notes:[]}
+];
+
+var QA=[
+ ["Isn’t training on someone’s recordings fair use?","用别人的录音训练模型，算不算合理使用？","That question is about copying recordings, and courts are still deciding it. My design avoids it: singers record fresh audio that they own. And even a fair use win would not answer the voice question, because copyright never covered the voice.","这个问题针对的是复制录音，法院还在审理中。我的设计绕开了它：歌手录的是自己拥有的新音频。而且即使合理使用成立，也回答不了声音的问题，因为声音本来就不受版权保护。"],
+ ["Who owns the converted song?","转换出来的歌归谁？","Jules still wrote the song and gave the performance, so there is human authorship. Mara doesn’t become a co-owner. She licensed a use of her voice, which is a publicity license.","词曲和演唱都出自朱尔斯 /dʒuːlz/，所以其中有人的创作。玛拉 /ˈmɑːrə/ 不会因此成为共同权利人，她许可的是对自己声音的一种使用，属于公开权许可。"],
+ ["What if Mara isn’t famous? Does she really have a claim?","如果玛拉没有名气，她真的能主张权利吗？","Midler’s holding was about a widely known singer. Washington’s statute is broader: every individual has the right, whether or not it was ever used commercially.","米德勒 /ˈmɪdlər/ 案的结论针对的是广为人知的歌手。华盛顿州的法律更宽：每个人都享有这项权利，不论此前是否做过商业利用。"],
+ ["Why not just ban advertising uses?","为什么不干脆禁止广告用途？","Some singers want that work, and it pays. So I’d let a singer turn ad requests off entirely, and ask everyone else campaign by campaign.","有些歌手就想接这类工作，而且报酬不错。所以我会让歌手可以彻底关闭广告请求，其余的人则按每个广告逐一询问。"],
+ ["What about a singer who has died?","已经去世的歌手怎么办？","In Washington the right outlives you: ten years for an individual, seventy-five for someone whose identity has commercial value. So the product would need the estate’s permission.","在华盛顿州，这项权利在人去世后仍然存在：普通人 10 年，身份具有商业价值的人 75 年。所以产品需要取得遗产管理方的许可。"],
+ ["Isn’t asking every time too slow for producers?","每次都问，对制作人来说会不会太慢？","It only applies to brand ads, which are a small share of uses. Songs go out under the terms she already set. And producers see the rule before they pick her voice.","只有品牌广告才需要问，这在全部用途里占比很小。歌曲按她事先设好的条件直接发行。而且制作人在选她的声音之前就能看到这条规则。"]
+];
+
+var SRC=[
+ ["Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)","https://law.resource.org/pub/us/case/reporter/F2/849/849.F2d.460.87-6168.html"],
+ ["Midler v. Young & Rubicam Inc., 944 F.2d 909 (9th Cir. 1991) (unpublished; $400,000 jury verdict)","https://law.resource.org/pub/us/case/reporter/F2/944/944.F2d.909.90-55028.90-55027.html"],
+ ["Music Business Worldwide, coverage of “Heart on My Sleeve” (April 2023) and Elvis Presley Enterprises v. Suno (November 2026)","https://www.musicbusinessworldwide.com/elvis-presley-enterprises-is-putting-tennessees-elvis-act-to-the-test-in-its-voice-imitation-lawsuit-against-suno/"],
+ ["Waits v. Frito-Lay, Inc., 978 F.2d 1093 (9th Cir. 1992)","https://law.resource.org/pub/us/case/reporter/F2/978/978.F2d.1093.90-55981.html"],
+ ["Washington Personality Rights Act, RCW chapter 63.60","https://app.leg.wa.gov/RCW/default.aspx?cite=63.60&full=true"],
+ ["Substitute Senate Bill 5886, 2026 Wash. Laws ch. 69 (forged digital likeness)","https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5886-S.SL.htm"],
+ ["17 U.S.C. § 114(b)","https://www.copyright.gov/title17/92chap1.html#114"],
+ ["U.S. Copyright Office, Circular 56A: Copyright Registration of Musical Compositions and Sound Recordings","https://www.copyright.gov/circs/circ56a.pdf"],
+ ["U.S. Copyright Office, Copyright and Artificial Intelligence, Part 1: Digital Replicas (July 2024)","https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-1-Digital-Replicas-Report.pdf"],
+ ["Retrieval-based Voice Conversion WebUI, README (training data recommendation)","https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/README.en.md"],
+ ["Lehrman v. Lovo, Inc., No. 24-CV-3770 (S.D.N.Y. July 10, 2025)","https://www.nysd.uscourts.gov/sites/default/files/2025-07/Lovo%20v%20Lehrman.pdf"],
+ ["Tennessee ELVIS Act, HB 2091 (bill text), Tenn. Code Ann. § 47-25-1101 et seq. (effective July 1, 2024)","https://www.capitol.tn.gov/Bills/113/Bill/HB2091.pdf"],
+ ["Class lectures, COM 558, November 17 and December 1, 2026",""],
+ ["Images from Wikimedia Commons: Bette Midler 1979 2.jpg; Plain White T’s 2015.jpg; Kanye West at the 2009 Tribeca Film Festival (crop 2).jpg. Record covers (The Divine Miss M; Hey There Delilah) and YouTube thumbnails shown for commentary.","https://commons.wikimedia.org/"],
+ ["YeezyBeaver, “Hey There Delilah but it’s Kanye’s Voice (So Vits SVC),” YouTube, March 27, 2023","https://www.youtube.com/watch?v=-9Ado8D3A-w"],
+ ["Frank Fan, VocalSynth case study","https://shingenf.framer.website/vocalsynth"]
+];
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var root=document.getElementById('script'), jump=document.getElementById('jump');
+S.forEach(function(s,i){
+  var sec=el('section'); sec.id='s'+(i+1);
+  var head=el('div','head'); head.appendChild(el('span','num',String(i+1))); head.appendChild(el('h2','',s.t)); head.appendChild(el('span','time',s.time)); sec.appendChild(head);
+  var say=el('div','say'), nstep=0;
+  s.say.forEach(function(l){
+    if(l.cue){var c=el('div','cue',l.cue); if(/^Click/.test(l.cue)){ nstep++; c.dataset.step=nstep } c.appendChild(el('small','',l.zh)); say.appendChild(c); return}
+    var en=l.en||l[0], zh=l.zh||l[1];
+    var p=el('div','pair'+(l.read?' read':'')); p.appendChild(el('div','en',en)); p.appendChild(el('div','zh',zh)); say.appendChild(p);
+  });
+  sec.appendChild(say);
+  var as=el('aside');
+  if(s.notes.length){ as.appendChild(el('h3','','Concept notes / 概念说明'));
+    s.notes.forEach(function(n){var d=el('div','note'); d.appendChild(el('b','',n.b)); d.appendChild(el('p','',n.en)); d.appendChild(el('p','zh',n.zh)); as.appendChild(d)}); }
+  sec.appendChild(as); root.appendChild(sec);
+  var a=el('a','',(i+1)+'  '+s.t); a.href='#s'+(i+1); jump.appendChild(a);
+});
+var qa=el('a','','If someone asks'); qa.href='#qa'; jump.appendChild(qa);
+var qg=document.getElementById('qgrid');
+QA.forEach(function(q){var d=el('div','q'); d.appendChild(el('h4','',q[0])); d.appendChild(el('div','zh',q[1])); d.appendChild(el('div','',q[2])); d.appendChild(el('div','zh',q[3])); qg.appendChild(d)});
+var sl=document.getElementById('srclist');
+SRC.forEach(function(s){var li=el('li','',s[0]+' '); if(s[1]){var a=el('a','',s[1]); a.href=s[1]; a.target='_blank'; a.rel='noopener'; li.appendChild(a)} sl.appendChild(li)});
+
+function toggle(id,cls){var b=document.getElementById(id); b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); document.body.classList.toggle(cls,!on)}}
+toggle('zh','no-zh'); toggle('notes','no-notes');
+
+// ---------- follow the slides open in another tab or window of this browser ----------
+var ch=null, linked=false, lastSeen=0; try{ ch=new BroadcastChannel('borrowed-voices') }catch(e){}
+function follow(m){
+  var sec=document.getElementById('s'+(m.slide+1)); if(!sec) return;
+  [].forEach.call(document.querySelectorAll('section.live'),function(x){x.classList.remove('live')}); sec.classList.add('live');
+  [].forEach.call(document.querySelectorAll('.now'),function(x){x.classList.remove('now')});
+  var say=sec.querySelector('.say'), kids=[].slice.call(say.children), start=0;
+  if(m.step>0){ var c=say.querySelector('.cue[data-step="'+m.step+'"]'); if(c) start=kids.indexOf(c) }
+  for(var i=start;i<kids.length;i++){ if(i>start&&kids[i].dataset.step) break; kids[i].classList.add('now') }
+  var target=m.step>0?kids[start]:sec, off=m.step>0?innerHeight*.28:72;
+  scrollTo({top:target.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});
+  document.getElementById('link').textContent='Linked: slide '+(m.slide+1)+' of '+m.total+(m.step?', step '+m.step:'');
+}
+if(ch){
+  ch.onmessage=function(e){ var m=e.data||{}; if(m.type==='pos'){ linked=true; lastSeen=Date.now(); document.body.classList.add('linked'); follow(m) } };
+  ch.postMessage({type:'hello'});
+  setInterval(function(){ if(!linked) ch.postMessage({type:'hello'}) },2000);
+}
+function send(cmd,extra){ if(!ch||!linked) return false; var m={type:'cmd',cmd:cmd}; if(extra) for(var k in extra) m[k]=extra[k]; ch.postMessage(m); return true }
+// while linked, the paging keys pressed here drive the slides, so one keyboard or clicker runs both
+addEventListener('keydown',function(e){
+  if(!linked||e.metaKey||e.ctrlKey||e.altKey) return;
+  var k=e.key, cmd=(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter')?'next':(k==='ArrowLeft'||k==='PageUp'||k==='Backspace')?'prev':k==='1'?'a':k==='2'?'b':null;
+  if(!cmd) return; e.preventDefault(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); send(cmd);
+});
+[].forEach.call(document.querySelectorAll('.head .num'),function(n,i){ n.title='Jump the slides to this section'; n.onclick=function(){ send('goto',{slide:i}) } });
+var fs=22; function setFs(d){fs=Math.max(16,Math.min(34,fs+d)); document.documentElement.style.setProperty('--fs',fs+'px')}
+document.getElementById('minus').onclick=function(){setFs(-2)}; document.getElementById('plus').onclick=function(){setFs(2)};
+var t0=0, tick=0, tb=document.getElementById('timer'), ck=document.getElementById('clock');
+tb.onclick=function(){
+  if(tick){clearInterval(tick); tick=0; tb.textContent='Reset timer'; tb.setAttribute('aria-pressed','false'); return}
+  if(tb.textContent==='Reset timer'){ck.textContent='00:00'; tb.textContent='Start timer'; return}
+  t0=performance.now(); tb.textContent='Stop timer'; tb.setAttribute('aria-pressed','true');
+  tick=setInterval(function(){var s=Math.floor((performance.now()-t0)/1000); ck.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)},250);
+};
+</script>
+</body>
+</html>

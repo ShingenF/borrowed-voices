@@ -392,6 +392,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
     var cb=document.getElementById('cite'); cb.textContent=''; (sl.dataset.cite||'').split('|').forEach(function(c){ if(!c) return; var s=document.createElement('span'); s.textContent=c; cb.appendChild(s) });
     setWave(sl.dataset.wave||'a'); hooks();
     try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}
+    tell();
   }
   function next(){ stopAudio(); if(step<maxStep(slides[cur])){step++} else if(cur<slides.length-1){cur++;step=0} render() }
   function prev(){ stopAudio(); if(step>0){step--} else if(cur>0){cur--;step=maxStep(slides[cur])} render() }
@@ -520,6 +521,19 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
     var s=document.createElement('button'); s.className='stop'; s.textContent='Stop'; s.onclick=stopAudio;
     f.appendChild(x); f.appendChild(s); f.classList.add('playing');
   }
+
+  // ---------- link with the speaker script open in another tab or window of the same browser ----------
+  var ch=null; try{ ch=new BroadcastChannel('borrowed-voices') }catch(e){}
+  function tell(){ if(ch) ch.postMessage({type:'pos',slide:cur,step:step,total:slides.length}) }
+  if(ch) ch.onmessage=function(e){
+    var m=e.data||{};
+    if(m.type==='hello') tell();
+    else if(m.type==='cmd'){
+      if(m.cmd==='next') next(); else if(m.cmd==='prev') prev();
+      else if(m.cmd==='a'||m.cmd==='b') playVoice(m.cmd);
+      else if(m.cmd==='goto'){ stopAudio(); cur=Math.max(0,Math.min(slides.length-1,m.slide|0)); step=0; render() }
+    }
+  };
 
   render();
 })();
