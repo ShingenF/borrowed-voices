@@ -38,6 +38,11 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 #chrome button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;font-size:18px;line-height:1}
 #chrome button:hover{opacity:1}
 #stage.dark #chrome{color:var(--night-mute)}
+#fs{position:absolute;right:40px;top:34px;z-index:6;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mute);border:1.5px solid currentColor;opacity:.6;transition:opacity .2s}
+#fs:hover{opacity:1}
+#stage.dark #fs{color:var(--night-mute)}
+#stage.full #fs{opacity:0}
+#stage.full #fs:hover{opacity:1}
 
 /* 1 the call */
 .call-text{width:760px}
@@ -329,6 +334,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 </section>
 
 <canvas id="wave" width="1600" height="150"></canvas>
+<button id="fs" aria-label="Enter full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="chrome"><span id="count"></span><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
 </main>
 
@@ -368,16 +374,28 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   }
   function next(){ stopAudio(); if(step<maxStep(slides[cur])){step++} else if(cur<slides.length-1){cur++;step=0} render() }
   function prev(){ stopAudio(); if(step>0){step--} else if(cur>0){cur--;step=maxStep(slides[cur])} render() }
+  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+  function toggleFull(){
+    var d=document.documentElement;
+    if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document) }
+    else { var p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'}); if(p&&p.catch) p.catch(function(){}) }
+  }
+  function onFs(){ var on=!!fsEl(); stage.classList.toggle('full',on); document.getElementById('fs').setAttribute('aria-label',on?'Exit full screen':'Enter full screen'); fit() }
+  document.addEventListener('fullscreenchange',onFs); document.addEventListener('webkitfullscreenchange',onFs);
+  document.getElementById('fs').onclick=toggleFull;
+  // a clicked button must not keep keyboard focus, or Space/Enter would press it again
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button'); if(b) b.blur()},true);
   document.getElementById('next').onclick=next;
   document.getElementById('prev').onclick=prev;
   addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
+    if(document.activeElement&&document.activeElement.tagName==='BUTTON') document.activeElement.blur();
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next()}
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
     else if(k==='Home'){cur=0;step=0;render()}
     else if(k==='End'){cur=slides.length-1;step=0;render()}
-    else if(k==='f'||k==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen() }
+    else if(k==='f'||k==='F'){ toggleFull() }
     else if(k==='1'){playVoice('a')} else if(k==='2'){playVoice('b')}
   });
   var m=/^#(\d+)(?:\.(\d+))?/.exec(location.hash);
