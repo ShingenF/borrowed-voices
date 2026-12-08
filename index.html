@@ -33,7 +33,15 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .night mark{background:none;color:var(--voice)}
 
 /* wave + chrome */
-#wave{position:absolute;left:0;right:0;bottom:0;width:1600px;height:150px;pointer-events:none}
+#wave{position:absolute;right:262px;bottom:26px;width:440px;height:76px;pointer-events:none;border-radius:38px;background:#0E1A2B;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+#stage.dark #wave{background:rgba(255,255,255,.07)}
+#cite{position:absolute;left:120px;bottom:44px;max-width:770px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:19px;font-weight:600;line-height:1.2;color:var(--mute);z-index:5}
+#cite:empty{display:none}
+#cite::before{content:"§";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:21px;font-weight:400}
+#cite span{padding:6px 14px;border-radius:999px;border:1.5px solid var(--rule);background:rgba(255,255,255,.55)}
+#stage.dark #cite{color:#C9D3E2}
+#stage.dark #cite::before{background:var(--voice);color:var(--night)}
+#stage.dark #cite span{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
 #chrome{position:absolute;right:44px;bottom:30px;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;color:var(--mute);z-index:5}
 #chrome button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;font-size:18px;line-height:1}
 #chrome button:hover{opacity:1}
@@ -182,7 +190,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .close h2{font-size:123px;line-height:.96;max-width:1350px}
 .close .rec{font-size:44px;line-height:1.3;margin-top:54px;max-width:1100px;font-weight:500}
 .close .rec b{color:var(--voice);font-weight:600}
-.close .thanks{position:absolute;left:124px;bottom:170px;font-size:24px;font-weight:600;color:var(--night-mute)}
+.close .thanks{position:absolute;right:124px;top:92px;font-size:24px;font-weight:600;color:var(--night-mute)}
 
 @media (prefers-reduced-motion:reduce){.step,.sw::after,.item,.opt{transition:none}}
 </style>
@@ -190,7 +198,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 <body>
 <main id="stage">
 
-<section class="slide night call" data-wave="calm">
+<section class="slide night call" data-wave="calm" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
   <div class="call-text">
     <div class="year">1985</div>
     <p class="ask">An ad agency calls Bette Midler’s manager. Would she sing in a Ford commercial?</p>
@@ -201,9 +209,8 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   <figure class="snap record step" data-step="2"><img src="img/midler-album.jpg" alt="Cover of Bette Midler’s album The Divine Miss M"><figcaption>The record, 1972</figcaption></figure>
 </section>
 
-<section class="slide night quote" data-wave="b">
+<section class="slide night quote" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460, 463 (9th Cir. 1988)">
   <blockquote>“To impersonate her voice is to pirate her identity.”</blockquote>
-  <cite class="mute">Midler v. Ford Motor Co., Ninth Circuit, 1988</cite>
   <div class="cost step" data-step="1">
     <div><b>1985</b><p>A second singer, a studio, an ad budget.</p></div>
     <div><b>Today</b><p>A laptop, and about ten minutes of her voice.</p></div>
@@ -251,7 +258,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="a">
+<section class="slide" data-wave="a" data-cite="17 U.S.C. § 114(b)|RCW 63.60.010|Midler v. Ford (9th Cir. 1988)">
   <h2>What is she licensing?</h2>
   <div class="layers">
     <div class="layer"><b>The song</b><span>Words and melody</span><em>Copyright</em></div>
@@ -261,7 +268,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   <p class="said step" data-step="1"><q>We all have them.</q> Washington protects your name, <mark>voice</mark>, signature, photograph and likeness, and lets you license them.</p>
 </section>
 
-<section class="slide" data-wave="split">
+<section class="slide" data-wave="split" data-cite="RCW 63.60.050|Waits v. Frito-Lay, 978 F.2d 1093 (9th Cir. 1992)">
   <h2>The same fifteen seconds.</h2>
   <div class="uses">
     <div class="use"><p>A single on Spotify</p><q>Mara sang this.</q></div>
@@ -270,7 +277,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   <div class="verdict step" data-step="2"><button class="sw" aria-pressed="true" tabindex="-1" aria-hidden="true"></button><span>“Allow commercial use” says yes to both.</span></div>
 </section>
 
-<section class="slide" data-wave="a" id="leaveSlide">
+<section class="slide" data-wave="a" id="leaveSlide" data-cite="RCW 63.60.010 (licensable in part)|Lehrman v. Lovo (S.D.N.Y. 2025)">
   <h2>Then Mara wants out.</h2>
   <div class="leave">
     <div class="ledger" id="ledger">
@@ -286,7 +293,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="a">
+<section class="slide" data-wave="a" data-cite="Tenn. ELVIS Act (2024)|RCW 63.60.050">
   <h2>Three ways to build this.</h2>
   <div class="opts" id="opts">
     <div class="opt">
@@ -307,7 +314,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="a">
+<section class="slide" data-wave="a" data-cite="RCW 63.60.050 (consent: oral or written, express or implied)">
   <h2>One toggle becomes four permissions.</h2>
   <div class="ladder">
     <div class="rung step" data-step="1"><b>When she records</b><q>Make a model only I can hear.</q></div>
@@ -318,7 +325,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="calm">
+<section class="slide" data-wave="calm" data-cite="NO FAKES Act (bill, not enacted)|2026 Wash. Laws ch. 69">
   <h2>What a screen can’t fix.</h2>
   <div class="limits">
     <div class="limit"><b>Fifty answers</b><p>Voice rights are state law. There is no federal statute yet.</p></div>
@@ -327,13 +334,14 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide night close" data-wave="b">
+<section class="slide night close" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
   <h2>In 1985, somebody at least called.</h2>
   <p class="rec step" data-step="1">Keep the catalog open. <b>Make the product pick up the phone.</b></p>
   <div class="thanks">Thank you. Frank Fan</div>
 </section>
 
-<canvas id="wave" width="1600" height="150"></canvas>
+<div id="cite" aria-label="Law and cases on this slide"></div>
+<canvas id="wave" width="440" height="76"></canvas>
 <button id="fs" aria-label="Enter full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="chrome"><span id="count"></span><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
 </main>
@@ -369,6 +377,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
     sl.querySelectorAll('[data-step]').forEach(function(e){e.classList.toggle('in',+e.dataset.step<=step)});
     stage.classList.toggle('dark',sl.classList.contains('night'));
     document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    var cb=document.getElementById('cite'); cb.textContent=''; (sl.dataset.cite||'').split('|').forEach(function(c){ if(!c) return; var s=document.createElement('span'); s.textContent=c; cb.appendChild(s) });
     setWave(sl.dataset.wave||'a'); hooks();
     try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}
   }
@@ -411,34 +420,45 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   }
   document.getElementById('sw2').onclick=function(){ if(step<1){step=1}else{step=0} render() };
 
-  // ---------- the voice line ----------
+  // ---------- the voice: layered, glowing lobes that breathe (in the spirit of a voice assistant) ----------
   var cv=document.getElementById('wave'), cx=cv.getContext('2d');
-  var SHAPES={
-    calm:{amp:16,h:[1,.25,0,0,0]},
-    a:{amp:34,h:[1,.5,.2,.1,0]},
-    b:{amp:40,h:[.7,.2,.9,.15,.5]},
-    split:{amp:26,h:[.9,.4,.6,.1,.3]},
-    flat:{amp:0,h:[1,0,0,0,0]}
-  };
-  var target=SHAPES.a, now={amp:0,h:[1,0,0,0,0]}, boost=0, t=0;
+  var W=440, H=76, DPR=Math.min(3,window.devicePixelRatio||1)*2;
+  cv.width=W*DPR; cv.height=H*DPR; cx.scale(DPR,DPR);
+  // level = how loud; mix = which timbre (0 = voice A, 1 = voice B)
+  var SHAPES={calm:{level:.55,mix:0}, a:{level:.85,mix:0}, b:{level:1,mix:1}, split:{level:.92,mix:.5}, flat:{level:.04,mix:0}};
+  var target=SHAPES.a, now={level:0,mix:0}, boost=0, t=0;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function setWave(n){target=SHAPES[n]||SHAPES.a}
+  var PAL_A=[[244,196,48],[255,138,61],[76,125,240]], PAL_B=[[255,106,87],[190,92,230],[244,196,48]];
+  var LOBES=[];
+  for(var c=0;c<3;c++) for(var j=0;j<4;j++) LOBES.push({c:c, x:.14+.72*((j+.5)/4)+(c-1)*.05, w:.085+.05*((j*7+c*3)%5)/4, a:.7+.5*((j*5+c*2)%4)/3, f:.6+.35*((j*3+c*5)%7)/6, p:(j*1.7+c*2.3)});
+  function lobeY(L,x){
+    var cxp=L.x+.045*Math.sin(t*L.f*.9+L.p), amp=L.a*(.62+.38*Math.sin(t*L.f*2.1+L.p*1.9));
+    var d=(x-cxp)/L.w; return Math.max(0,amp)*Math.exp(-d*d);
+  }
   function draw(){
-    now.amp+=(target.amp-now.amp)*.06;
-    for(var i=0;i<5;i++) now.h[i]+=(target.h[i]-now.h[i])*.06;
-    boost*=.94; if(!still) t+=.012;
-    cx.clearRect(0,0,1600,150);
-    var dark=stage.classList.contains('dark');
-    cx.lineWidth=5; cx.lineJoin='round'; cx.strokeStyle=dark?'#F4C430':'#132238';
-    cx.beginPath();
-    var A=now.amp*(1+boost*1.6);
-    for(var x=0;x<=1600;x+=4){
-      var y=0, env=Math.sin(Math.PI*x/1600); env=.35+.65*env*env;
-      for(var k=0;k<5;k++) y+=now.h[k]*Math.sin((k+1)*(x*.026)+t*(k+1)*1.3+k);
-      y=92+y*A*env/1.6;
-      x?cx.lineTo(x,y):cx.moveTo(x,y);
+    now.level+=(target.level-now.level)*.12; now.mix+=(target.mix-now.mix)*.05;
+    boost*=.95; if(!still) t+=.022+boost*.03;
+    cx.clearRect(0,0,W,H);
+    var dark=stage.classList.contains('dark'), mid=H/2, A=(H/2-9)*Math.min(1.1,now.level*(1+boost*.5));
+    cx.globalCompositeOperation='lighter';
+    for(var c=0;c<3;c++){
+      var ca=PAL_A[c], cb2=PAL_B[c], m=now.mix;
+      var r=Math.round(ca[0]+(cb2[0]-ca[0])*m), g=Math.round(ca[1]+(cb2[1]-ca[1])*m), bl=Math.round(ca[2]+(cb2[2]-ca[2])*m);
+      var grad=cx.createLinearGradient(0,0,W,0), al=.8;
+      grad.addColorStop(0,'rgba('+r+','+g+','+bl+',0)'); grad.addColorStop(.25,'rgba('+r+','+g+','+bl+','+al+')');
+      grad.addColorStop(.75,'rgba('+r+','+g+','+bl+','+al+')'); grad.addColorStop(1,'rgba('+r+','+g+','+bl+',0)');
+      cx.fillStyle=grad; cx.beginPath(); cx.moveTo(0,mid);
+      var pts=[];
+      for(var px=0;px<=W;px+=4){ var x=px/W, y=0; for(var k=0;k<LOBES.length;k++) if(LOBES[k].c===c) y+=lobeY(LOBES[k],x); pts.push(Math.min(1,y)*A) }
+      for(var q=0;q<pts.length;q++) cx.lineTo(q*4,mid-pts[q]);
+      for(var q2=pts.length-1;q2>=0;q2--) cx.lineTo(q2*4,mid+pts[q2]*.82);
+      cx.closePath(); cx.fill();
     }
-    cx.stroke();
+    cx.globalCompositeOperation='source-over';
+    var lg=cx.createLinearGradient(0,0,W,0), lc='255,255,255';
+    lg.addColorStop(0,'rgba('+lc+',0)'); lg.addColorStop(.5,'rgba('+lc+','+.75+')'); lg.addColorStop(1,'rgba('+lc+',0)');
+    cx.fillStyle=lg; cx.fillRect(0,mid-1,W,2);
     requestAnimationFrame(draw);
   }
   draw();
