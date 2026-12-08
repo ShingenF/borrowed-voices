@@ -33,8 +33,8 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .night mark{background:none;color:var(--voice)}
 
 /* wave + chrome */
-#wave{position:absolute;right:262px;bottom:26px;width:440px;height:76px;pointer-events:none;border-radius:38px;background:#0E1A2B;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
-#stage.dark #wave{background:rgba(255,255,255,.07)}
+#wave{position:absolute;left:-60px;bottom:-40px;width:1720px;height:250px;pointer-events:none;filter:blur(24px);opacity:.7;mix-blend-mode:multiply}
+#stage.dark #wave{opacity:.5;mix-blend-mode:screen}
 #cite{position:absolute;left:120px;bottom:44px;max-width:770px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:19px;font-weight:600;line-height:1.2;color:var(--mute);z-index:5}
 #cite:empty{display:none}
 #cite::before{content:"§";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:21px;font-weight:400}
@@ -155,18 +155,19 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .grill{font-size:31px;line-height:1.42;font-weight:500}
 .grill .serif{display:block;font-size:52px;line-height:1.04;margin-bottom:22px}
 
-/* 9 options */
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
-.opt{border-radius:24px;padding:38px 38px 42px;background:#fff;transition:all .5s}
-.opt{position:relative}
-.opt .face{position:absolute;right:30px;top:30px;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%}
-.opt .face + h3{padding-right:110px}
-.opt h3{font-family:var(--serif);font-weight:400;font-size:51px;line-height:1}
-.opt .eg{font-size:25px;font-weight:600;color:var(--mute);margin:12px 0 28px;min-height:64px}
-.opt dl{font-size:27px;line-height:1.32;font-weight:500}
-.opt dt{font-weight:700;margin-top:18px}
-.picked .opt:not(.pick){opacity:.42}
-.picked .opt.pick{background:var(--voice);transform:translateY(-14px)}
+/* 9 debate */
+.debate h2{font-size:68px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.side{border-radius:24px;padding:34px 40px 36px;background:#fff}
+.side.no{background:var(--ink);color:#fff}
+.side h3{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}
+.side .who-says{font-size:23px;font-weight:600;color:var(--mute);margin:10px 0 20px}
+.side.no .who-says{color:var(--night-mute)}
+.side ul{list-style:none;display:grid;gap:14px}
+.side li{font-size:29px;line-height:1.3;font-weight:500;padding-left:34px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--voice)}
+.insight{margin-top:26px;background:var(--voice);border-radius:20px;padding:22px 36px;font-family:var(--serif);font-size:36px;line-height:1.2}
+.insight b{display:block;font-family:var(--sans);font-size:21px;font-weight:700;margin-bottom:4px}
 
 /* 10 ladder */
 .ladder{margin-top:44px;display:grid;gap:14px;counter-reset:r}
@@ -293,25 +294,29 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="a" data-cite="Tenn. ELVIS Act (2024)|RCW 63.60.050">
-  <h2>Three ways to build this.</h2>
-  <div class="opts" id="opts">
-    <div class="opt">
-      <img class="face" src="img/drake.jpg" alt="Drake in 2017"><h3>Open, no permission</h3>
-      <p class="eg">The fake Drake song, 2023: 15 million TikTok views</p>
-      <dl><dt>Who’s in</dt><dd>Any voice anyone can scrape</dd><dt>Who says yes</dt><dd>Nobody</dd></dl>
+<section class="slide debate" data-wave="split" data-cite="RCW 63.60.010|Cal. Labor Code § 927|Tenn. ELVIS Act (2024)">
+  <h2>Should anyone be able to list a voice?</h2>
+  <div class="sides">
+    <div class="side yes">
+      <h3>Yes. Keep it open.</h3>
+      <p class="who-says">The case producers and new singers make</p>
+      <ul>
+        <li>A singer nobody has heard of gets paid work.</li>
+        <li>The tools are free and already in use. Licensed beats unlicensed.</li>
+        <li>The law already lets a person license a voice.</li>
+      </ul>
     </div>
-    <div class="opt step" data-step="1">
-      <h3>Closed, signed one by one</h3>
-      <p class="eg">Label deals and star voices</p>
-      <dl><dt>Who’s in</dt><dd>Singers a company invites</dd><dt>Who says yes</dt><dd>Lawyers, once, up front</dd></dl>
-    </div>
-    <div class="opt pick step" data-step="2">
-      <h3>Open, permission built in</h3>
-      <p class="eg">What I’d build now</p>
-      <dl><dt>Who’s in</dt><dd>Any singer, listing herself</dd><dt>Who says yes</dt><dd>The singer, each time the use changes</dd></dl>
+    <div class="side no step" data-step="1">
+      <h3>No. Lock it down.</h3>
+      <p class="who-says">The case labels and performers’ unions make</p>
+      <ul>
+        <li>A checkbox can’t prove the voice is hers.</li>
+        <li>A cheap licensed voice replaces a paid session.</li>
+        <li>Once a file is out, nobody can pull it back.</li>
+      </ul>
     </div>
   </div>
+  <p class="insight step" data-step="2"><b>What I take from it</b> Both sides are arguing about who says yes, and how often. Open is fine. A single yes is the problem.</p>
 </section>
 
 <section class="slide" data-wave="a" data-cite="RCW 63.60.050 (consent: oral or written, express or implied)">
@@ -341,7 +346,7 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 </section>
 
 <div id="cite" aria-label="Law and cases on this slide"></div>
-<canvas id="wave" width="440" height="76"></canvas>
+<canvas id="wave" width="1600" height="260"></canvas>
 <button id="fs" aria-label="Enter full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="chrome"><span id="count"></span><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
 </main>
@@ -420,45 +425,35 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   }
   document.getElementById('sw2').onclick=function(){ if(step<1){step=1}else{step=0} render() };
 
-  // ---------- the voice: layered, glowing lobes that breathe (in the spirit of a voice assistant) ----------
+  // ---------- the voice: a soft band of colour that breathes along the bottom of every slide ----------
   var cv=document.getElementById('wave'), cx=cv.getContext('2d');
-  var W=440, H=76, DPR=Math.min(3,window.devicePixelRatio||1)*2;
-  cv.width=W*DPR; cv.height=H*DPR; cx.scale(DPR,DPR);
+  var W=800, H=130; cv.width=W; cv.height=H;
   // level = how loud; mix = which timbre (0 = voice A, 1 = voice B)
-  var SHAPES={calm:{level:.55,mix:0}, a:{level:.85,mix:0}, b:{level:1,mix:1}, split:{level:.92,mix:.5}, flat:{level:.04,mix:0}};
-  var target=SHAPES.a, now={level:0,mix:0}, boost=0, t=0;
+  var SHAPES={calm:{level:.38,mix:0}, a:{level:.55,mix:0}, b:{level:.85,mix:1}, split:{level:.7,mix:.5}, flat:{level:.05,mix:0}};
+  var target=SHAPES.a, now={level:.5,mix:0}, boost=0, t=0;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function setWave(n){target=SHAPES[n]||SHAPES.a}
-  var PAL_A=[[244,196,48],[255,138,61],[76,125,240]], PAL_B=[[255,106,87],[190,92,230],[244,196,48]];
+  var PAL_A=[[244,196,48],[255,150,80],[90,135,240]], PAL_B=[[255,106,87],[185,100,230],[244,196,48]];
   var LOBES=[];
-  for(var c=0;c<3;c++) for(var j=0;j<4;j++) LOBES.push({c:c, x:.14+.72*((j+.5)/4)+(c-1)*.05, w:.085+.05*((j*7+c*3)%5)/4, a:.7+.5*((j*5+c*2)%4)/3, f:.6+.35*((j*3+c*5)%7)/6, p:(j*1.7+c*2.3)});
+  for(var c=0;c<3;c++) for(var j=0;j<6;j++) LOBES.push({c:c, x:((j+.5)/6)+(c-1)*.055, w:.07+.05*((j*7+c*3)%5)/4, a:.55+.45*((j*5+c*2)%4)/3, f:.5+.4*((j*3+c*5)%7)/6, p:(j*1.7+c*2.3)});
   function lobeY(L,x){
-    var cxp=L.x+.045*Math.sin(t*L.f*.9+L.p), amp=L.a*(.62+.38*Math.sin(t*L.f*2.1+L.p*1.9));
+    var cxp=L.x+.05*Math.sin(t*L.f*.8+L.p), amp=L.a*(.6+.4*Math.sin(t*L.f*1.9+L.p*1.9));
     var d=(x-cxp)/L.w; return Math.max(0,amp)*Math.exp(-d*d);
   }
   function draw(){
-    now.level+=(target.level-now.level)*.12; now.mix+=(target.mix-now.mix)*.05;
-    boost*=.95; if(!still) t+=.022+boost*.03;
+    now.level+=(target.level-now.level)*.15; now.mix+=(target.mix-now.mix)*.05;
+    boost*=.96; if(!still) t+=.014+boost*.03;
     cx.clearRect(0,0,W,H);
-    var dark=stage.classList.contains('dark'), mid=H/2, A=(H/2-9)*Math.min(1.1,now.level*(1+boost*.5));
-    cx.globalCompositeOperation='lighter';
+    var dark=stage.classList.contains('dark'), A=(H-10)*Math.min(1.1,now.level*(1+boost*.35));
+    cx.globalCompositeOperation=dark?'lighter':'source-over';
     for(var c=0;c<3;c++){
       var ca=PAL_A[c], cb2=PAL_B[c], m=now.mix;
       var r=Math.round(ca[0]+(cb2[0]-ca[0])*m), g=Math.round(ca[1]+(cb2[1]-ca[1])*m), bl=Math.round(ca[2]+(cb2[2]-ca[2])*m);
-      var grad=cx.createLinearGradient(0,0,W,0), al=.8;
-      grad.addColorStop(0,'rgba('+r+','+g+','+bl+',0)'); grad.addColorStop(.25,'rgba('+r+','+g+','+bl+','+al+')');
-      grad.addColorStop(.75,'rgba('+r+','+g+','+bl+','+al+')'); grad.addColorStop(1,'rgba('+r+','+g+','+bl+',0)');
-      cx.fillStyle=grad; cx.beginPath(); cx.moveTo(0,mid);
-      var pts=[];
-      for(var px=0;px<=W;px+=4){ var x=px/W, y=0; for(var k=0;k<LOBES.length;k++) if(LOBES[k].c===c) y+=lobeY(LOBES[k],x); pts.push(Math.min(1,y)*A) }
-      for(var q=0;q<pts.length;q++) cx.lineTo(q*4,mid-pts[q]);
-      for(var q2=pts.length-1;q2>=0;q2--) cx.lineTo(q2*4,mid+pts[q2]*.82);
-      cx.closePath(); cx.fill();
+      cx.fillStyle='rgba('+r+','+g+','+bl+','+(dark?.55:.5)+')';
+      cx.beginPath(); cx.moveTo(0,H);
+      for(var px=0;px<=W;px+=8){ var x=px/W, y=0; for(var k=0;k<LOBES.length;k++) if(LOBES[k].c===c) y+=lobeY(LOBES[k],x); cx.lineTo(px,H-Math.min(1,y)*A) }
+      cx.lineTo(W,H); cx.closePath(); cx.fill();
     }
-    cx.globalCompositeOperation='source-over';
-    var lg=cx.createLinearGradient(0,0,W,0), lc='255,255,255';
-    lg.addColorStop(0,'rgba('+lc+',0)'); lg.addColorStop(.5,'rgba('+lc+','+.75+')'); lg.addColorStop(1,'rgba('+lc+',0)');
-    cx.fillStyle=lg; cx.fillRect(0,mid-1,W,2);
     requestAnimationFrame(draw);
   }
   draw();
