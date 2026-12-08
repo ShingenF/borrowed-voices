@@ -17,7 +17,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:3px solid var(--voice);outline-offset:4px}
 
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+#stage{cursor:pointer;position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
 .slide{position:absolute;inset:0;padding:80px 120px 160px;display:none;flex-direction:column;justify-content:center;background:var(--paper)}
 .slide.on{display:flex}
 .slide.night{background:var(--night);color:#F2F5F8}
@@ -407,6 +407,13 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   // a clicked button must not keep keyboard focus, or Space/Enter would press it again
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button'); if(b) b.blur()},true);
   document.getElementById('next').onclick=next;
+  // click the left part of the slide to go back, anywhere else to go forward (controls keep their own clicks)
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('button,a,iframe,input,.frame,#chrome')) return;
+    if(window.getSelection&&String(window.getSelection())) return;
+    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+    if(x<.35) prev(); else next();
+  });
   document.getElementById('prev').onclick=prev;
   addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
