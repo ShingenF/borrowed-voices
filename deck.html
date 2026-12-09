@@ -264,6 +264,17 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .folio img{width:150px;height:150px;border-radius:10px;display:block;box-shadow:0 8px 20px -10px rgba(19,34,56,.5)}
 .folio span{font-size:19px;font-weight:500;line-height:1.35;color:var(--mute);text-align:right;order:-1}
 .folio b{display:block;font-size:21px;font-weight:700;color:var(--ink)}
+.contact{flex-direction:row;align-items:center;justify-content:space-between;gap:70px}
+.contact .hello{font-size:34px;font-weight:500;color:var(--voice)}
+.contact h2{font-size:150px;line-height:1;margin-top:18px;color:#fff}
+.contact .role{font-size:40px;font-weight:500;color:#C9D3E2;margin-top:14px}
+.contact .reach{display:grid;gap:10px;margin-top:54px;font-size:30px;font-weight:500}
+.contact .reach a{color:#fff;text-decoration:none}
+.codes{display:flex;gap:36px;flex:none}
+.code{display:flex;flex-direction:column;align-items:center;width:330px;padding:22px 22px 26px;border-radius:26px;background:#fff;color:var(--ink);text-decoration:none;text-align:center}
+.code img{width:286px;height:286px;display:block}
+.code b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;margin-top:14px}
+.code span{font-size:16.5px;font-weight:600;color:var(--mute);margin-top:8px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.step,.sw::after,.item,.opt{transition:none}}
 </style>
 </head>
@@ -449,6 +460,19 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
   <div class="thanks">Thank you. Frank Fan</div>
   <p class="credit">Photo: Daria Nepriakhina, CC0</p>
+</section>
+
+<section class="slide night contact" data-wave="calm">
+  <div class="me">
+    <p class="hello">Thank you. I’d like to stay in touch.</p>
+    <h2>Frank Fan</h2>
+    <p class="role">UX designer</p>
+    <p class="reach"><a href="mailto:frankxinyuanfan@gmail.com">frankxinyuanfan@gmail.com</a><a href="https://github.com/ShingenF" target="_blank" rel="noopener">github.com/ShingenF</a></p>
+  </div>
+  <div class="codes">
+    <a class="code" href="https://shingenf.framer.website/" target="_blank" rel="noopener"><img src="img/qr-site.svg" alt="QR code for Frank Fan’s portfolio"><b>Portfolio</b><span>shingenf.framer.website</span></a>
+    <a class="code" href="https://www.linkedin.com/in/frank-xinyuan-fan" target="_blank" rel="noopener"><img src="img/qr-linkedin.svg" alt="QR code for Frank Fan’s LinkedIn profile"><b>LinkedIn</b><span>linkedin.com/in/frank-xinyuan-fan</span></a>
+  </div>
 </section>
 
 <div id="cite" aria-label="Law and cases on this slide"></div>
