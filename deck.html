@@ -199,6 +199,67 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
 .close .rec b{color:var(--voice);font-weight:600}
 .close .thanks{position:absolute;right:124px;top:92px;font-size:24px;font-weight:600;color:var(--night-mute)}
 
+/* photo layouts */
+.has-bg{overflow:hidden}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bgimg.half{left:42%;width:58%}
+.shade{position:absolute;inset:0;z-index:0}
+.fg{position:relative;z-index:1}
+.credit{position:absolute;right:44px;bottom:84px;z-index:2;font-size:14px;font-weight:500;color:var(--mute);opacity:.8;text-align:right;max-width:560px}
+.credit.left{right:auto;left:20px;bottom:18px;color:#fff;opacity:.75;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.night .credit{color:#C9D3E2}
+.quote blockquote{font-size:98px;max-width:1040px}
+.quote .cost{max-width:1040px}
+.title.night .by span{color:var(--night-mute)}
+.title.night h1{color:#fff}
+.title .fg{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding-bottom:70px}
+.research{padding-left:760px}
+.sideimg{position:absolute;left:0;top:0;width:660px;height:100%;object-fit:cover;object-position:35% 50%}
+.research .finding{font-size:52px}
+.research .panel{margin-top:44px}
+.layers.pics .layer{grid-template-columns:170px 300px 1fr 400px;padding:16px 40px 16px 16px}
+.layers.pics .layer img{width:170px;height:104px;object-fit:cover;border-radius:12px;display:block}
+.uses.pics .use{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:300px}
+.uses.pics .use > p,.uses.pics .use > q{position:relative;z-index:1}
+.uses.pics .use > p{color:#DDE4EE}
+.uses.pics .use .shade{background:linear-gradient(180deg,rgba(14,26,43,.35) 0%,rgba(14,26,43,.86) 70%)}
+.after{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-top:28px}
+.after .verdict{margin-top:0}
+.case{display:flex;align-items:center;gap:20px;background:#fff;border-radius:18px;padding:12px 26px 12px 12px;max-width:640px}
+.case img{flex:none;width:92px;height:92px;border-radius:12px;object-fit:cover;object-position:50% 20%}
+.case p{font-size:22px;line-height:1.3;font-weight:500}
+.case b{display:block;font-size:22px;font-weight:700}
+.grill{position:relative;overflow:hidden;border-radius:24px;min-height:330px;display:flex;align-items:flex-end;color:#fff;padding:36px 40px}
+.grill .shade{background:linear-gradient(180deg,rgba(14,26,43,.15) 0%,rgba(14,26,43,.9) 62%)}
+.grill p{position:relative;z-index:1;font-size:29px;line-height:1.4;font-weight:500}
+.grill .serif{font-size:56px;margin-bottom:12px}
+.debate h2{font-size:60px}
+.debate .sides{margin-top:26px}
+.side{padding:0;overflow:hidden}
+.side .shot{position:relative;height:170px}
+.side .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.side .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,43,.9) 0%,rgba(14,26,43,.55) 60%,rgba(14,26,43,.1) 100%)}
+.side .shot p{position:absolute;left:34px;bottom:18px;right:120px;z-index:1;color:#fff;font-size:22px;line-height:1.3;font-weight:500}
+.side .shot b{display:block;font-size:24px;font-weight:700;color:var(--voice)}
+.side .pad{padding:22px 34px 26px}
+.side h3{font-size:44px}
+.side ul{margin-top:14px;gap:9px}
+.side li{font-size:25px}
+.debate .insight{margin-top:20px;padding:16px 32px;font-size:31px}
+.limits-slide .fg{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.limits-slide h2{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.limits-slide .limits{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:0}
+.limits-slide .limit{display:block;border-top:3px solid var(--voice);padding:22px 0 0}
+.limits-slide .limit b{display:block;font-size:50px;margin-bottom:12px;color:#fff}
+.limits-slide .limit p{font-size:28px;color:#D5DDE9}
+.close .thanks{z-index:2}
+
+.title .fg .by{position:static;margin-bottom:auto;padding-top:12px}
+.title .credit{font-size:14px;line-height:1.3;margin:0;max-width:560px;font-weight:500}
+.layers.pics .layer{grid-template-columns:170px 350px 1fr 400px}
+.layers.pics .layer b{font-size:46px;white-space:nowrap}
+.leave{align-items:stretch}
+.grill{min-height:0;height:100%}
 @media (prefers-reduced-motion:reduce){.step,.sw::after,.item,.opt{transition:none}}
 </style>
 </head>
@@ -216,18 +277,28 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   <figure class="snap record step" data-step="2"><img src="img/midler-album.jpg" alt="Cover of Bette Midler’s album The Divine Miss M"><figcaption>The record, 1972</figcaption></figure>
 </section>
 
-<section class="slide night quote" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460, 463 (9th Cir. 1988)">
-  <blockquote>“To impersonate her voice is to pirate her identity.”</blockquote>
-  <div class="cost step" data-step="1">
-    <div><b>1985</b><p>A second singer, a studio, an ad budget.</p></div>
-    <div><b>Today</b><p>A laptop, and about ten minutes of her voice.</p></div>
+<section class="slide night quote has-bg" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460, 463 (9th Cir. 1988)">
+  <img class="bgimg" src="img/midler73.jpg" alt="Bette Midler laughing on a sofa in 1973" style="object-position:100% 35%">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(14,26,43,.96) 0%,rgba(14,26,43,.86) 48%,rgba(14,26,43,.25) 100%)"></div>
+  <div class="fg">
+    <blockquote>“To impersonate her voice is to pirate her identity.”</blockquote>
+    <div class="cost step" data-step="1">
+      <div><b>1985</b><p>A second singer, a studio, an ad budget.</p></div>
+      <div><b>Today</b><p>A laptop, and about ten minutes of her voice.</p></div>
+    </div>
   </div>
+  <p class="credit">Bette Midler, 1973. Publicity photo, public domain</p>
 </section>
 
-<section class="slide title" data-wave="a">
-  <div class="by">Frank Fan <span>/ COM 558, Law of Digital Media</span></div>
-  <h1>Borrowed<br>voices</h1>
-  <p>Who gets to say yes when software can sing as you?</p>
+<section class="slide night title has-bg" data-wave="a">
+  <img class="bgimg half" src="img/mic.jpg" alt="A studio microphone in a dark room">
+  <div class="shade" style="background:linear-gradient(90deg,#0E1A2B 0%,#0E1A2B 44%,rgba(14,26,43,.35) 72%,rgba(14,26,43,.1) 100%)"></div>
+  <div class="fg">
+    <div class="by">Frank Fan <span>/ COM 558, Law of Digital Media</span></div>
+    <h1>Borrowed<br>voices</h1>
+    <p>Who gets to say yes when software can sing as you?</p>
+  </div>
+  <p class="credit">Photo: Jonathan Velasquez, CC0</p>
 </section>
 
 <section class="slide demo" data-wave="a">
@@ -249,12 +320,11 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="a">
-  <div class="two">
-    <div>
-      <p class="finding">Singers told us they were afraid of one thing: being used without permission.</p>
-      <p class="mute">50+ interviews for VocalSynth, 2023–24. Most would still license their voice for pay.</p>
-    </div>
+<section class="slide research" data-wave="a">
+  <img class="sideimg" src="img/singer.jpg" alt="A singer in headphones at a studio microphone">
+  <div class="fg">
+    <p class="finding">Singers told us they were afraid of one thing: being used without permission.</p>
+    <p class="mute">50+ interviews for VocalSynth, 2023–24. Most would still license their voice for pay.</p>
     <div class="step" data-step="1">
       <div class="panel">
         <small>Voice model settings</small>
@@ -263,25 +333,31 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
       <p class="aside step" data-step="2">I thought this settled it.</p>
     </div>
   </div>
+  <p class="credit left">Photo: John Tuggle, CC BY 2.0</p>
 </section>
 
 <section class="slide" data-wave="a" data-cite="17 U.S.C. § 114(b)|RCW 63.60.010|Midler v. Ford (9th Cir. 1988)">
   <h2>What is she licensing?</h2>
-  <div class="layers">
-    <div class="layer"><b>The song</b><span>Words and melody</span><em>Copyright</em></div>
-    <div class="layer"><b>The recording</b><span>One performance, captured</span><em>Copyright</em></div>
-    <div class="layer voice" id="voiceLayer"><b>The voice</b><span>Who it sounds like</span><em><span class="was">No copyright</span><span class="now">Right of publicity</span></em></div>
+  <div class="layers pics">
+    <div class="layer"><img src="img/sheet.jpg" alt="Printed sheet music"><b>The song</b><span>Words and melody</span><em>Copyright</em></div>
+    <div class="layer"><img src="img/vinyl.jpg" alt="A vinyl record spinning"><b>The recording</b><span>One performance, captured</span><em>Copyright</em></div>
+    <div class="layer voice" id="voiceLayer"><img src="img/mic.jpg" alt="A studio microphone"><b>The voice</b><span>Who it sounds like</span><em><span class="was">No copyright</span><span class="now">Right of publicity</span></em></div>
   </div>
   <p class="said step" data-step="1"><q>We all have them.</q> Washington protects your name, <mark>voice</mark>, signature, photograph and likeness, and lets you license them.</p>
+  <p class="credit">Photos: Valentino Funghi, Jack Hamilton, Jonathan Velasquez, CC0</p>
 </section>
 
 <section class="slide" data-wave="split" data-cite="RCW 63.60.050|Waits v. Frito-Lay, 978 F.2d 1093 (9th Cir. 1992)">
   <h2>The same fifteen seconds.</h2>
-  <div class="uses">
-    <div class="use"><p>A single on Spotify</p><q>Mara sang this.</q></div>
-    <div class="use ad step" data-step="1"><p>A shoe ad</p><q>Mara recommends these shoes.</q></div>
+  <div class="uses pics">
+    <div class="use"><img class="bgimg" src="img/vinyl.jpg" alt=""><div class="shade"></div><p>A single on Spotify</p><q>Mara sang this.</q></div>
+    <div class="use ad step" data-step="1"><img class="bgimg" src="img/shoes1.jpg" alt="A pair of pink sneakers on a step"><div class="shade"></div><p>A shoe ad</p><q>Mara recommends these shoes.</q></div>
   </div>
-  <div class="verdict step" data-step="2"><button class="sw" aria-pressed="true" tabindex="-1" aria-hidden="true"></button><span>“Allow commercial use” says yes to both.</span></div>
+  <div class="after step" data-step="2">
+    <div class="verdict"><button class="sw" aria-pressed="true" tabindex="-1" aria-hidden="true"></button><span>“Allow commercial use” says yes to both.</span></div>
+    <div class="case"><img src="img/waits.jpg" alt="Tom Waits in the 1970s"><p><b>Tom Waits v. Frito-Lay, 1992</b>A sound-alike sang in a Doritos ad. The jury awarded about $2.4 million.</p></div>
+  </div>
+  <p class="credit">Photos: Jack Hamilton, CC0; RichardBH, CC BY 2.0; Asylum Records publicity photo, public domain</p>
 </section>
 
 <section class="slide" data-wave="a" id="leaveSlide" data-cite="RCW 63.60.010 (licensable in part)|Lehrman v. Lovo (S.D.N.Y. 2025)">
@@ -294,35 +370,41 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
       <div class="item open">Jules’s released single <span><i class="a">Live</i><i class="b">Nobody said</i></span></div>
     </div>
     <div class="grill step" data-step="2">
-      <span class="serif">The grill guy</span>
-      He starred in every how-to video, left for a competitor, then sent a cease and desist: stop using my face to sell your grills.
+      <img class="bgimg" src="img/grill2.jpg" alt="Steaks on a flaming grill"><div class="shade"></div>
+      <p><span class="serif">The grill guy</span>He starred in every how-to video, left for a competitor, then sent a cease and desist: stop using my face to sell your grills.</p>
     </div>
   </div>
+  <p class="credit">Photo: _BuBBy_, CC BY 2.0</p>
 </section>
 
 <section class="slide debate" data-wave="split" data-cite="RCW 63.60.010|Cal. Labor Code § 927|Tenn. ELVIS Act (2024)">
   <h2>Should anyone be able to list a voice?</h2>
   <div class="sides">
     <div class="side yes">
-      <h3>Yes. Keep it open.</h3>
-      <p class="who-says">The case producers and new singers make</p>
-      <ul>
-        <li>A singer nobody has heard of gets paid work.</li>
-        <li>The tools are free and already in use. Licensed beats unlicensed.</li>
-        <li>The law already lets a person license a voice.</li>
-      </ul>
+      <div class="shot"><img src="img/grimes.jpg" alt="Grimes performing in 2012" style="object-position:20% 30%"><p><b>Grimes, 2023</b>Offered her AI voice to anyone, for half the royalties.</p></div>
+      <div class="pad">
+        <h3>Yes. Keep it open.</h3>
+        <ul>
+          <li>A singer nobody has heard of gets paid work.</li>
+          <li>The tools are free and already in use. Licensed beats unlicensed.</li>
+          <li>The law already lets a person license a voice.</li>
+        </ul>
+      </div>
     </div>
     <div class="side no step" data-step="1">
-      <h3>No. Lock it down.</h3>
-      <p class="who-says">The case labels and performers’ unions make</p>
-      <ul>
-        <li>A checkbox can’t prove the voice is hers.</li>
-        <li>A cheap licensed voice replaces a paid session.</li>
-        <li>Once a file is out, nobody can pull it back.</li>
-      </ul>
+      <div class="shot"><img src="img/sag.jpg" alt="A SAG-AFTRA picket line in New York in 2023" style="object-position:60% 40%"><p><b>SAG-AFTRA, 2023–25</b>Two strikes. The 2025 video game deal requires written consent for AI replicas.</p></div>
+      <div class="pad">
+        <h3>No. Lock it down.</h3>
+        <ul>
+          <li>A checkbox can’t prove the voice is hers.</li>
+          <li>A cheap licensed voice replaces a paid session.</li>
+          <li>Once a file is out, nobody can pull it back.</li>
+        </ul>
+      </div>
     </div>
   </div>
   <p class="insight step" data-step="2"><b>What I take from it</b> Both sides are arguing about who says yes, and how often. Open is fine. A single yes is the problem.</p>
+  <p class="credit">Photos: Philip Nguyen, CC BY 2.0; Phil Roeder, CC BY 2.0</p>
 </section>
 
 <section class="slide" data-wave="a" data-cite="RCW 63.60.050 (consent: oral or written, express or implied)">
@@ -336,19 +418,29 @@ mark{background:linear-gradient(transparent 58%,var(--voice) 58%);color:inherit;
   </div>
 </section>
 
-<section class="slide" data-wave="calm" data-cite="NO FAKES Act (bill, not enacted)|2026 Wash. Laws ch. 69">
-  <h2>What a screen can’t fix.</h2>
-  <div class="limits">
-    <div class="limit"><b>Fifty answers</b><p>Voice rights are state law. There is no federal statute yet.</p></div>
-    <div class="limit step" data-step="1"><b>Files travel</b><p>The platform can stop the next export. It can’t recall the last one.</p></div>
-    <div class="limit step" data-step="2"><b>Someone else’s voice</b><p>A singer can upload an impression of a famous one.</p></div>
+<section class="slide night limits-slide has-bg" data-wave="calm" data-cite="NO FAKES Act (bill, not enacted)|2026 Wash. Laws ch. 69">
+  <img class="bgimg" src="img/capitol.jpg" alt="The United States Capitol at dusk" style="object-position:50% 20%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(14,26,43,.55) 0%,rgba(14,26,43,.35) 30%,rgba(14,26,43,.94) 62%,#0E1A2B 100%)"></div>
+  <div class="fg">
+    <h2>What a screen can’t fix.</h2>
+    <div class="limits">
+      <div class="limit"><b>Fifty answers</b><p>Voice rights are state law. There is no federal statute yet.</p></div>
+      <div class="limit step" data-step="1"><b>Files travel</b><p>The platform can stop the next export. It can’t recall the last one.</p></div>
+      <div class="limit step" data-step="2"><b>Someone else’s voice</b><p>A singer can upload an impression of a famous one.</p></div>
+    </div>
   </div>
+  <p class="credit">Photo: Martin Falbisoner, CC BY-SA 3.0</p>
 </section>
 
-<section class="slide night close" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
-  <h2>In 1985, somebody at least called.</h2>
-  <p class="rec step" data-step="1">Keep the catalog open. <b>Make the product pick up the phone.</b></p>
+<section class="slide night close has-bg" data-wave="b" data-cite="Midler v. Ford Motor Co., 849 F.2d 460 (9th Cir. 1988)">
+  <img class="bgimg" src="img/phone1.jpg" alt="Close-up of an old rotary telephone">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(14,26,43,.95) 0%,rgba(14,26,43,.85) 45%,rgba(14,26,43,.35) 100%)"></div>
+  <div class="fg">
+    <h2>In 1985, somebody at least called.</h2>
+    <p class="rec step" data-step="1">Keep the catalog open. <b>Make the product pick up the phone.</b></p>
+  </div>
   <div class="thanks">Thank you. Frank Fan</div>
+  <p class="credit">Photo: Daria Nepriakhina, CC0</p>
 </section>
 
 <div id="cite" aria-label="Law and cases on this slide"></div>
